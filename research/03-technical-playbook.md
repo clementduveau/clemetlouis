@@ -1,6 +1,6 @@
 # Technical playbook — Clémentine & Louis wedding site
 
-A single static webpage, in French, for a wedding on **Saturday 17 July 2027** in **Talcy (Loir-et-Cher, France)**. The ceremony is at the **Mairie de Talcy, 4 place Cassandre-Salviati, 41370 Talcy, France** (confirmed by the couple), at **15:00** — a placeholder time that the couple will confirm. Hosted on Amazon S3 (behind CloudFront), plain HTML/CSS + a little vanilla JS, no build step, no framework. Colours: warm orange and sage green. RSVP via a Google Form (placeholder for now).
+A single static webpage, in French, for a wedding on **Saturday 17 July 2027** in **Talcy (Loir-et-Cher, France)**. The ceremony is at the **Mairie de Talcy, 4 place Cassandre-Salviati, 41370 Talcy, France** (the couple confirmed the Mairie de Talcy; the street address comes from public directories and the couple has not confirmed it yet), at **15:00** — a placeholder time that the couple will confirm. Hosted on Amazon S3 (behind CloudFront), plain HTML/CSS + a little vanilla JS, no build step, no framework. Colours: warm orange and sage green. RSVP via a Google Form (placeholder for now).
 
 Research compiled **16 December 2026**, then corrected after two independent reviews (see "Corrections after review (2026-12-16)" at the end of this document). Where a fact depends on a date (pricing, AWS features, train times), the date I checked it is stated. Anything I could not verify is marked **UNVERIFIED**.
 
@@ -811,7 +811,7 @@ Details:
 - **`lang="fr"`** on `<html>`; `og:locale` `fr_FR` to match.
 - **Canonical URL**: since there is exactly one page, point `<link rel="canonical">` at the final production URL (helps if the site is ever reached at a temporary domain, and signals the preferred URL to search engines).
 - **Favicons**: an SVG icon (`<link rel="icon" href="/favicon.svg" type="image/svg+xml">`) plus a 32×32 or multi-size `.ico` for legacy, and a 180×180 `apple-touch-icon` for iOS home screen. A monogram (C&L) in sage green on warm orange works well and renders crisply as SVG.
-- **JSON-LD Event markup — advisable but low value for a *private* wedding.** You *may* add an `Event` block (schema.org), but Google's Event rich results are aimed at events with public ticketing/registration (concerts, classes), and Google explicitly says it does not guarantee rich results. For a private wedding it will not produce a search "rich result" and, if you mark the page `noindex` (see below), it's moot. Source: https://developers.google.com/search/docs/appearance/structured-data/event. **Recommendation:** if you add it, keep it minimal and correct, and consider `eventAttendanceMode: https://schema.org/OfflineEventAttendanceMode` + `eventStatus: https://schema.org/EventScheduled`:
+- **JSON-LD Event markup — not used on this page.** The couple has decided that the page must not be indexed by search engines (see `design/brief.md`), so an `Event` block (schema.org) has no purpose here. For reference only: Google's Event rich results are aimed at events with public ticketing/registration (concerts, classes), and Google explicitly says it does not guarantee rich results. Source: https://developers.google.com/search/docs/appearance/structured-data/event. **Decision:** do not add the block below.
 
 ```html
 <script type="application/ld+json">
