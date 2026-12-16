@@ -31,7 +31,7 @@ large white "47" bottom right.
 | `opencode-go/glm-5.3-flash` | BLOCKED | Permission layer refused the image read. |
 | `opencode-go/qwen3.8-flash` | BLOCKED | Permission layer refused the image read. |
 | `opencode-go/claude-haiku-5-5` | BLOCKED | Permission layer refused the image read. |
-| `opencode-go/minimax-m3.1-flash` | pending | |
+| `opencode-go/minimax-m3.1-flash` | PASS | All elements and counts correct. One small error: described the "47" as sans-serif (it is serif). Usable as a cheap visual reviewer. |
 | Main session model (`opencode-go/glm-5.4`) | PASS | Read the screenshot directly and confirmed its contents. |
 
 ## Usage policy derived from the probes
