@@ -15,7 +15,7 @@ Single source of truth for every agent working on this project. Change it only w
 | RSVP | Link to a Google Form | Confirmed; the form does not exist yet, use a placeholder link |
 | Hosting | Static hosting (Amazon S3), no backend | Confirmed |
 | Imagery | Placeholders or public-domain / free-licence photos for now | Confirmed; the couple will provide real assets later |
-| Search engines | Not decided | Open question: index the page or keep it unlisted |
+| Search engines | The page is not meant to be indexed | Confirmed: add a `noindex` robots meta tag and no event structured data |
 
 ## Sections
 
