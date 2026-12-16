@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Vision probe</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: #9CAF88;
+    font-family: Georgia, serif;
+    color: #2F3E2E;
+    position: relative;
+    overflow: hidden;
+  }
+  .circle {
+    position: absolute; left: 60px; top: 80px;
+    width: 220px; height: 220px; border-radius: 50%;
+    background: #E07A2F;
+  }
+  .triangle {
+    position: absolute; left: 340px; top: 120px;
+    width: 0; height: 0;
+    border-left: 110px solid transparent;
+    border-right: 110px solid transparent;
+    border-bottom: 190px solid #2F3E2E;
+  }
+  .title {
+    position: absolute; left: 60px; top: 360px;
+    font-size: 96px; letter-spacing: 0.08em;
+  }
+  .subtitle {
+    position: absolute; left: 64px; top: 480px;
+    font-size: 32px; font-style: italic;
+  }
+  .star {
+    position: absolute; right: 40px; top: 36px;
+    color: #FFF7EC; font-size: 44px; line-height: 1;
+  }
+  .dots { position: absolute; left: 60px; bottom: 48px; display: flex; gap: 18px; }
+  .dots span { width: 26px; height: 26px; border-radius: 50%; background: #FFF7EC; display: block; }
+  .count {
+    position: absolute; right: 48px; bottom: 40px;
+    font-size: 150px; color: #FFF7EC; font-weight: bold;
+  }
+</style>
+</head>
+<body>
+  <div class="circle"></div>
+  <div class="triangle"></div>
+  <div class="title">TALCY</div>
+  <div class="subtitle">samedi 17 juillet 2027</div>
+  <div class="star">★</div>
+  <div class="dots"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="count">47</div>
+</body>
+</html>

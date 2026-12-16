@@ -1,0 +1,9 @@
+# Local tooling
+node_modules/
+
+# Generated screenshots and audits
+/tmp/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
