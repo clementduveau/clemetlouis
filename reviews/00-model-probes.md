@@ -9,6 +9,7 @@ Which models can do which job on this project. Updated as probes come back.
 | OpenRouter provider answers "User not found" | OpenRouter models cannot be used. Only `opencode-go` models are available. |
 | OpenCode Go 5-hour usage limit reached while running top-tier models in parallel | Top-tier models (`gemini-4-argon`, `kimi-k3.1-pro`, `grok-4.7`, `qwen4-max`, `step-5`, `minimax-m4`, `glm-5.4`) must be used sparingly, one at a time. Subagents run on cheaper models. |
 | Permission layer blocked sending a local image to `gemini-4-argon`, `kimi-k3.1-pro`, `minimax-m4` | These models cannot be used for visual review. Not retried. |
+| OpenCode Go monthly quota exhausted (2026-12-17) | Paid models unavailable until the quota resets. Work continues on free `opencode` provider models, which may train on request data; the couple allowed this for text-only feedback on 2026-12-17. Visual reviews are done by the main session model, which can read images. |
 
 ## Vision probe
 
