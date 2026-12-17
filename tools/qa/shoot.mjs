@@ -85,7 +85,8 @@ for (const [name, vp] of Object.entries(VIEWPORTS)) {
     rmSync(sliceDir, { recursive: true, force: true });
     mkdirSync(sliceDir, { recursive: true });
     const tile = vp.height * vp.deviceScaleFactor;
-    execFileSync('magick', [join(outDir, `${name}-full.png`), '-crop', `1x${tile}`, '+repage', join(sliceDir, 'slice-%02d.png')]);
+    const width = Number(execFileSync('magick', ['identify', '-format', '%w', join(outDir, `${name}-full.png`)]).toString());
+    execFileSync('magick', [join(outDir, `${name}-full.png`), '-crop', `${width}x${tile}`, '+repage', join(sliceDir, 'slice-%02d.png')]);
   }
 
   const metrics = await page.evaluate(() => ({
