@@ -1,0 +1,8 @@
+# Characters used by the French page, for pyftsubset --text-file.
+# ASCII printable, NBSP, guillemets, French accents and ligatures, typographic punctuation, degree, euro.
+ !"#$%&'()*+,-./0123456789:;<=>?@
+ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`
+abcdefghijklmnopqrstuvwxyz{|}~
+ÀÂÆÇÈÉÊËÎÏÔŒÙÛÜŸ
+àâæçèéêëîïôœùûüÿ
+« » – — … € °
