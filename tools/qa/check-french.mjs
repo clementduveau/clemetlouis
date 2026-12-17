@@ -52,8 +52,8 @@ function checkText(text, where) {
   for (const m of text.matchAll(/"[^"<>]{3,}"/g)) report(m.index, 'straight double quotes, use « »');
   for (const m of text.matchAll(/ [;:!?]/g)) report(m.index + 1, 'normal space before punctuation, use &nbsp;');
   for (const m of text.matchAll(/[A-Za-zÀ-ÿ][;:!?]/g)) report(m.index + 1, 'missing space before punctuation');
-  for (const m of text.matchAll(/«[^ ]/g)) report(m.index, 'missing space after «');
-  for (const m of text.matchAll(/[^ ]»/g)) report(m.index + 1, 'missing space before »');
+  for (const m of text.matchAll(/«[^ \u00A0]/g)) report(m.index, 'missing space after «');
+  for (const m of text.matchAll(/[^ \u00A0]»/g)) report(m.index + 1, 'missing space before »');
   for (const m of text.matchAll(/« /g)) report(m.index + 1, 'normal space after «, use &nbsp;');
   for (const m of text.matchAll(/\u202F/g)) report(m.index, 'U+202F narrow no-break space, use U+00A0');
   for (const m of text.matchAll(/\b1er\b/g)) report(m.index, '1er: use 1<sup>er</sup>');

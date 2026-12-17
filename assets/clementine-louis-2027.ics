@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Clementine et Louis//Mariage Talcy 2027//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270717-mariage-clementine-louis@talcy
+DTSTAMP:20261217T171500Z
+DTSTART:20270717T130000Z
+DTEND:20270717T215900Z
+SUMMARY:Mariage de Clémentine & Louis
+LOCATION:Mairie de Talcy\, 4 place Cassandre-Salviati\, 41370 Talcy\, Franc
+ e
+DESCRIPTION:Cérémonie civile à 15 h 00 à la mairie de Talcy. Infos sur 
+ la page du mariage.
+END:VEVENT
+END:VCALENDAR
