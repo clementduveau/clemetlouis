@@ -21,6 +21,8 @@ Do not open `index.html` as a `file://` URL: Chrome blocks the self-hosted fonts
 | `css/styles.css` | All styles, design tokens at the top |
 | `js/main.js` | Menu, sticky RSVP bar, reveal animation, map consent |
 | `assets/fonts/woff2/` | French-subset WOFF2 fonts (EB Garamond, Work Sans, Bodoni ampersand) |
+| `assets/img/` | Photos: Talcy castle (CC BY 2.5), couple (Unsplash), Loire valley (public domain) |
+| `assets/clementine-louis-2027.ics` | Calendar file for the wedding day |
 | `assets/fonts/ttf/` | Font masters (not served) |
 | `assets/fonts/licenses/` | The three SIL Open Font License files |
 | `favicon.svg` | Monogram icon |

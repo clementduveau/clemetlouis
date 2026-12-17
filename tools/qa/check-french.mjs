@@ -58,7 +58,9 @@ function checkText(text, where) {
   for (const m of text.matchAll(/\u202F/g)) report(m.index, 'U+202F narrow no-break space, use U+00A0');
   for (const m of text.matchAll(/\b1er\b/g)) report(m.index, '1er: use 1<sup>er</sup>');
   for (const m of text.matchAll(/\b\d{1,2}\s?[:h]\d{2}\b/g)) report(m.index, 'time format, use « 15 h 00 »');
-  for (const m of text.matchAll(/\b\d+\.\d+\b/g)) report(m.index, 'decimal point between digits, French uses a comma');
+  // Licence names keep their dotted version (CC BY 2.5, CC BY-SA 4.0...): mask them before the decimal check.
+  const masked = text.replace(/\bCC(?:\s|-)[A-Za-z0-9 .-]*\d+\.\d+/g, (m) => ' '.repeat(m.length));
+  for (const m of masked.matchAll(/\b\d+\.\d+\b/g)) report(m.index, 'decimal point between digits, French uses a comma');
 }
 
 for (const file of files) {
