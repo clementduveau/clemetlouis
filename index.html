@@ -31,7 +31,7 @@
   </nav>
 </header>
 
-<main id="contenu">
+<main id="contenu" tabindex="-1">
 
   <section class="hero" id="haut">
     <p class="hero-kicker">Mariage · Talcy</p>
@@ -45,6 +45,7 @@
     </p>
     <p class="hero-sentence">Nous nous marions, et nous serions très heureux de vous y voir.</p>
     <a class="hero-rsvp" href="#rsvp">Répondre<span aria-hidden="true"> →</span></a>
+    <a class="hero-hint" href="#histoire">Découvrir la suite<span aria-hidden="true"> ↓</span></a>
   </section>
 
   <section class="section" id="histoire">
@@ -80,7 +81,7 @@
       <li>
         <time datetime="2027-07-17T15:00">15&nbsp;H&nbsp;00</time>
         <div>
-          <h3>Cérémonie civile</h3>
+          <h3>Cérémonie civile <span class="to-confirm">horaire à confirmer</span></h3>
           <p>Mairie de Talcy, 4 place Cassandre-Salviati, 41370 Talcy.</p>
         </div>
       </li>
@@ -123,8 +124,8 @@
 
     <div class="map-facade" data-map data-src="https://www.openstreetmap.org/export/embed.html?bbox=1.4385%2C47.7650%2C1.4520%2C47.7750&amp;layer=mapnik&amp;marker=47.77005%2C1.44522">
       <p class="map-address">Mairie de Talcy, 4 place Cassandre-Salviati</p>
-      <p class="map-consent">La carte OpenStreetMap ne s’affiche qu’au clic&nbsp;: aucun cookie n’est déposé avant.</p>
-      <button class="btn btn-ghost" type="button" data-map-show>Afficher la carte</button>
+      <p class="map-consent js-only">La carte OpenStreetMap ne s’affiche qu’au clic&nbsp;: aucun cookie n’est déposé avant.</p>
+      <button class="btn btn-ghost js-only" type="button" data-map-show>Afficher la carte</button>
       <p class="map-attribution">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Mairie+de+Talcy,+4+place+Cassandre-Salviati,+41370+Talcy">Ouvrir l’itinéraire</a></p>
     </div>
   </section>

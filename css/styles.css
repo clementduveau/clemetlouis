@@ -133,7 +133,7 @@ section[id] { scroll-margin-top: 5rem; }
   font-family: var(--serif); font-size: 1.15rem; font-style: italic;
   color: var(--ink); text-decoration: none; flex: 0 0 auto;
 }
-.monogram .amp { font-family: var(--amp); font-style: normal; color: var(--orange); padding: 0 0.05em; }
+.monogram .amp { font-family: var(--amp); font-style: normal; color: var(--orange); padding: 0 0.05em; font-size: 1.1em; }
 .monogram:hover { color: var(--orange-deep); }
 
 .menu { display: contents; }
@@ -152,7 +152,7 @@ section[id] { scroll-margin-top: 5rem; }
   font-family: var(--sans); font-size: var(--step--2); font-weight: 500;
   letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--ink); text-decoration: none;
-  display: inline-block; padding: 0.4rem 0;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 0;
 }
 .menu-list a:hover { color: var(--orange-deep); }
 
@@ -178,7 +178,7 @@ section[id] { scroll-margin-top: 5rem; }
   gap: 1.5rem;
   padding: 2rem var(--gutter) 4rem;
   max-width: 1280px; margin: 0 auto;
-  background: linear-gradient(180deg, rgba(143, 161, 131, 0.14), rgba(247, 245, 240, 0) 55%);
+  background: linear-gradient(180deg, rgba(143, 161, 131, 0.08), rgba(247, 245, 240, 0) 40%);
 }
 
 .hero-kicker {
@@ -303,7 +303,7 @@ section[id] { scroll-margin-top: 5rem; }
 .map-facade.is-loaded { padding: 0; background: none; }
 .map-address { font-size: var(--step-1); }
 .map-consent { margin-top: 0.5rem; max-width: 52ch; font-size: var(--step--1); color: var(--sage-deep); }
-.map-attribution { margin-top: 1.25rem; font-family: var(--sans); font-size: var(--step--2); color: var(--sage-deep); }
+.map-attribution { margin-top: 1.25rem; font-family: var(--sans); font-size: var(--step--1); color: var(--sage-deep); }
 .map-facade.is-loaded .map-attribution { padding: 0.75rem 1rem; margin: 0; }
 .map-frame { width: 100%; height: clamp(280px, 45vw, 420px); border: 0; display: block; }
 
@@ -393,7 +393,7 @@ section[id] { scroll-margin-top: 5rem; }
 .monogram-small { width: 38px; height: 38px; font-size: 1rem; border-color: var(--sage-deep); color: var(--sage-deep); }
 .monogram-small .amp { color: var(--orange); }
 .footer-note {
-  margin-top: 1.25rem; font-family: var(--sans); font-size: var(--step--2);
+  margin-top: 1.25rem; font-family: var(--sans); font-size: var(--step--1);
   color: var(--sage-deep); max-width: 70ch; line-height: 1.6;
 }
 
@@ -418,6 +418,43 @@ section[id] { scroll-margin-top: 5rem; }
   html.js .reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
   html.js .reveal.is-visible { opacity: 1; transform: none; }
   .sticky-bar { transition: transform 0.25s ease, visibility 0.25s; }
+}
+
+
+/* JS-gated controls: without JS they are hidden, the fallback link stays. */
+html:not(.js) .js-only { display: none; }
+
+/* Space for the sticky RSVP bar when JS shows it. */
+html.js body { padding-bottom: 4rem; }
+
+.hero-hint {
+  align-self: flex-start;
+  font-family: var(--sans); font-size: var(--step--2); font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--sage-deep); text-decoration: none;
+  min-height: 44px; display: inline-flex; align-items: center;
+}
+.hero-hint:hover { color: var(--ink); }
+
+.to-confirm {
+  font-family: var(--sans); font-size: var(--step--2); font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--sage-deep);
+  display: block; margin-top: 0.2rem;
+}
+
+/* .btn-solid is kept for the RSVP button, shown once the form URL is configured. */
+
+
+/* ---------- Print ---------- */
+@media print {
+  body { background: #fff; color: #000; padding-bottom: 0; }
+  .site-header, .sticky-bar, .hero-hint, .skip-link, .map-facade .btn, .map-consent { display: none !important; }
+  .hero { min-height: auto; background: none; padding-top: 0; }
+  .rsvp { background: #fff; color: #000; }
+  .rsvp-title, .rsvp .sec-num-dark { color: #000; }
+  a { color: #000; }
+  .section { break-inside: avoid; }
+  .reveal { opacity: 1 !important; transform: none !important; }
 }
 
 /* ---------- Small screens tweaks ---------- */

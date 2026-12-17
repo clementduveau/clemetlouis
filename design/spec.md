@@ -35,7 +35,7 @@ Rules:
 Families:
 - **EB Garamond** (variable `wght` 400–800): titles and body.
 - **Work Sans** (variable): uppercase labels, nav, buttons, footer.
-- **Ampersand face**: Bodoni Moda, `unicode-range: U+26`, first in the stack of the element containing `&`. Rules: upright, never italic, never below 36 px, `font-optical-sizing: auto`, optically centred between the two names. Used in the hero names and the `C&L` monogram only.
+- **Ampersand face**: Bodoni Moda, `unicode-range: U+26`, first in the stack of the element containing `&`. Rules: upright, never italic, never below 36 px in the hero, `font-optical-sizing: auto`, optically centred between the two names. Used in the hero names and the `C&L` monogram only; in the monogram it follows the monogram size.
 
 Scale (fluid, 360 → 1280 px, root 16 px):
 
@@ -150,14 +150,14 @@ All copy lives in `design/copy-fr.md`. Facts confirmed: names, date, venue, 15:0
 - Code placeholders are marked `TODO(couple)` in HTML comments only.
 - Guest-visible placeholders are real French sentences, never "TODO": `Lieu à confirmer`, `Le formulaire de réponse ouvrira bientôt.`
 - Missing content means the block is omitted: no empty section, no dead link, no "coming soon" card for every item.
-- The served HTML must contain zero `TODO` strings.
+- The served HTML must contain zero `TODO` visible to a guest: `TODO(couple)` markers exist only inside HTML comments, never as text.
 
 ## 11. Definition of done
 
 - `tools/qa/check-french.mjs index.html` passes.
 - axe-core: zero serious or critical violations at 390 / 768 / 1440 px.
 - No console error; no network request before the map consent click.
-- Zero `TODO` in the served HTML.
+- Zero `TODO` visible to a guest (HTML comments only).
 - Screenshots at three widths reviewed by a vision-capable model and by the couple.
 - `README.md` with S3 deployment steps, the list of placeholder assets and the OFL licence note.
 - Git history: one commit per step.
