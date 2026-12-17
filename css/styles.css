@@ -373,6 +373,8 @@ section[id] { scroll-margin-top: 5rem; }
 .rsvp-deadline { font-size: var(--step-1); }
 .rsvp-soon { font-family: var(--sans); font-size: var(--step--1); letter-spacing: 0.04em; color: var(--sage); }
 .rsvp-thanks { margin-top: 1.5rem; font-style: italic; font-size: var(--step-1); }
+/* Any ampersand in running text uses the readable ampersand face, upright. */
+.amp-roman { font-family: var(--amp); font-style: normal; color: var(--paper); }
 .rsvp a { color: var(--paper); }
 .rsvp a:hover { color: var(--sage); }
 .rsvp .btn-solid { background: var(--paper); color: var(--ink); border-color: transparent; }
