@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ampersand comparison</title>
+<style>
+  @font-face { font-family: "EB Garamond"; src: url("../../assets/fonts/ttf/EBGaramond[wght].ttf"); font-weight: 400 800; }
+  @font-face { font-family: "EB Garamond"; src: url("../../assets/fonts/ttf/EBGaramond-Italic[wght].ttf"); font-weight: 400 800; font-style: italic; }
+  @font-face { font-family: "Bodoni Moda"; src: url("../../assets/fonts/ttf/BodoniModa[opsz,wght].ttf"); font-weight: 400 900; }
+  @font-face { font-family: "Bodoni Moda"; src: url("../../assets/fonts/ttf/BodoniModa-Italic[opsz,wght].ttf"); font-weight: 400 900; font-style: italic; }
+  @font-face { font-family: "Fraunces"; src: url("../../assets/fonts/ttf/Fraunces[SOFT,WONK,opsz,wght].ttf"); font-weight: 100 900; }
+  @font-face { font-family: "Fraunces"; src: url("../../assets/fonts/ttf/Fraunces-Italic[SOFT,WONK,opsz,wght].ttf"); font-weight: 100 900; font-style: italic; }
+  @font-face { font-family: "Great Vibes"; src: url("../../assets/fonts/ttf/GreatVibes-Regular.ttf"); }
+  @font-face { font-family: "Archivo"; src: url("../../assets/fonts/ttf/Archivo[wdth,wght].ttf"); font-weight: 100 900; }
+  @font-face { font-family: "Work Sans"; src: url("../../assets/fonts/ttf/WorkSans[wght].ttf"); font-weight: 100 900; }
+  body { margin: 0; background: #F7F5F0; color: #26301F; padding: 40px; }
+  .row { display: flex; gap: 40px; flex-wrap: wrap; }
+  .item { width: 240px; }
+  .amp { font-size: 120px; line-height: 1; }
+  .label { font-family: sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #6A7364; margin-top: 6px; }
+  .names { font-size: 48px; }
+</style>
+</head>
+<body>
+<h1 style="font-family:sans-serif;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:#D4704A">Comparaison des esperluettes</h1>
+<div class="row">
+  <div class="item"><div class="amp" style="font-family:'EB Garamond';">&amp;</div><div class="label">EB Garamond regular</div></div>
+  <div class="item"><div class="amp" style="font-family:'EB Garamond';font-style:italic;">&amp;</div><div class="label">EB Garamond italic (actuel)</div></div>
+  <div class="item"><div class="amp" style="font-family:'Bodoni Moda';">&amp;</div><div class="label">Bodoni Moda regular</div></div>
+  <div class="item"><div class="amp" style="font-family:'Bodoni Moda';font-style:italic;">&amp;</div><div class="label">Bodoni Moda italic</div></div>
+  <div class="item"><div class="amp" style="font-family:'Fraunces';font-variation-settings:'SOFT' 100,'WONK' 1;">&amp;</div><div class="label">Fraunces regular</div></div>
+  <div class="item"><div class="amp" style="font-family:'Fraunces';font-style:italic;font-variation-settings:'SOFT' 100,'WONK' 1;">&amp;</div><div class="label">Fraunces italic</div></div>
+  <div class="item"><div class="amp" style="font-family:'Great Vibes';">&amp;</div><div class="label">Great Vibes</div></div>
+  <div class="item"><div class="amp" style="font-family:'Archivo';">&amp;</div><div class="label">Archivo</div></div>
+  <div class="item"><div class="amp" style="font-family:'Work Sans';">&amp;</div><div class="label">Work Sans</div></div>
+</div>
+</body>
+</html>

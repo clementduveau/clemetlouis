@@ -7,6 +7,7 @@
   @font-face { font-family: "EB Garamond"; src: url("../../assets/fonts/ttf/EBGaramond[wght].ttf"); font-weight: 400 800; }
   @font-face { font-family: "EB Garamond"; src: url("../../assets/fonts/ttf/EBGaramond-Italic[wght].ttf"); font-weight: 400 800; font-style: italic; }
   @font-face { font-family: "Work Sans"; src: url("../../assets/fonts/ttf/WorkSans[wght].ttf"); font-weight: 100 900; }
+  @font-face { font-family: "Ampersand"; src: url("../../assets/fonts/ttf/BodoniModa[opsz,wght].ttf"); unicode-range: U+26; }
 
   :root {
     --paper: #F7F5F0; --ink: #26301F; --orange: #D4704A; --sage: #8FA183; --sage-deep: #5D6B52;
@@ -43,7 +44,7 @@
   .hero-typo { display: grid; grid-template-columns: 1fr 340px; gap: 64px; align-items: end; padding: 34px 0 38px; border-bottom: 1px solid rgba(38,48,31,0.3); }
   .hero-names { font-size: 118px; line-height: 0.98; font-weight: 400; letter-spacing: -0.02em; }
   .hero-names em { font-style: italic; }
-  .hero-names .amp { color: var(--orange); font-style: italic; padding: 0 12px; }
+  .hero-names .amp { font-family: "Ampersand", "EB Garamond", serif; color: var(--orange); font-style: normal; padding: 0 12px; }
   .hero-meta { font-family: "Work Sans", sans-serif; font-size: 11.5px; letter-spacing: 0.22em; text-transform: uppercase; line-height: 2.1; color: #44503C; }
   .hero-meta b { color: var(--ink); font-weight: 600; }
   .hero-meta .r { color: var(--orange); }
