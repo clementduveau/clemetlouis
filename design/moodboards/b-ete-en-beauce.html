@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Moodboard B - L'été en Beauce</title>
+<style>
+  @font-face { font-family: "Fraunces"; src: url("../../assets/fonts/ttf/Fraunces[SOFT,WONK,opsz,wght].ttf"); font-weight: 100 900; }
+  @font-face { font-family: "Fraunces"; src: url("../../assets/fonts/ttf/Fraunces-Italic[SOFT,WONK,opsz,wght].ttf"); font-weight: 100 900; font-style: italic; }
+  @font-face { font-family: "Great Vibes"; src: url("../../assets/fonts/ttf/GreatVibes-Regular.ttf"); }
+
+  :root {
+    --cream: #FDF1E3; --sun: #F6DFC5; --ink: #3A3326;
+    --orange: #D9724A; --orange-deep: #A64824; --sage: #8A9B7D; --sage-deep: #5F7054;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--cream); color: var(--ink);
+    font-family: "Fraunces", serif; font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    background-image: radial-gradient(ellipse 80% 45% at 110% -5%, rgba(217,114,74,0.22), transparent 60%),
+                      radial-gradient(ellipse 60% 35% at -10% 105%, rgba(138,155,125,0.18), transparent 60%);
+  }
+  .board { width: 1440px; margin: 0 auto; padding: 60px 72px 44px; }
+  .sans { font-family: "Archivo", sans-serif; }
+
+  /* Header */
+  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 56px; }
+  .kicker { font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--orange-deep); font-weight: 500; }
+  h1 { font-family: "Fraunces", serif; font-weight: 300; font-size: 92px; line-height: 0.98; margin: 16px 0 0; letter-spacing: -0.01em; }
+  h1 em { font-style: italic; color: var(--orange-deep); }
+  .concept { max-width: 430px; font-size: 16px; line-height: 1.6; }
+  .tags { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid rgba(58,51,38,0.35); padding: 5px 10px; border-radius: 999px; }
+
+  .rule { border: 0; border-top: 1px solid rgba(58,51,38,0.25); margin: 40px 0 32px; }
+  h3 { font-family: "Fraunces", serif; font-size: 13px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 500; margin: 0 0 18px; color: var(--orange-deep); }
+
+  /* Hero band */
+  .band { position: relative; border-radius: 260px 260px 20px 20px; background: linear-gradient(160deg, #E9865C, var(--orange) 60%, #C96640); padding: 54px 60px 46px; color: var(--ink); overflow: hidden; }
+  .band .sun { position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(253,241,227,0.65), rgba(253,241,227,0)); }
+  .band .script { font-family: "Great Vibes", cursive; font-size: 120px; line-height: 1; }
+  .band .script span { font-family: "Fraunces", serif; font-style: italic; font-size: 54px; padding: 0 10px; }
+  .band .under { display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px; border-top: 1px solid rgba(58,51,38,0.35); padding-top: 14px; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; }
+
+  /* Palette */
+  .palette { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  .chip { height: 96px; border-radius: 999px 999px 4px 4px; border: 1px solid rgba(58,51,38,0.12); }
+  .sw-name { font-size: 13px; font-weight: 600; margin-top: 10px; font-family: "Archivo", sans-serif; }
+  .sw-hex { font-family: ui-monospace, monospace; font-size: 11px; color: #6B6150; margin-top: 2px; }
+  .sw-use { font-size: 11px; line-height: 1.45; color: #4E4637; margin-top: 6px; font-family: "Archivo", sans-serif; }
+  .sw-aa { font-size: 10px; color: var(--orange-deep); margin-top: 4px; line-height: 1.4; font-family: "Archivo", sans-serif; }
+
+  /* Specimen */
+  .specimen { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .names { font-family: "Great Vibes", cursive; font-size: 84px; line-height: 1.15; }
+  .names .amp { font-family: "Fraunces", serif; font-style: italic; font-size: 42px; color: var(--orange-deep); padding: 0 8px; }
+  .date { font-family: "Archivo", sans-serif; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; margin-top: 8px; }
+  .date b { font-weight: 600; }
+  .h2-sample { font-family: "Fraunces", serif; font-size: 42px; font-weight: 340; margin: 24px 0 6px; }
+  .h2-sample em { color: var(--orange-deep); }
+  .para { font-size: 16.5px; line-height: 1.72; margin: 0 0 14px; }
+  .para i { color: var(--orange-deep); }
+  .note { font-family: "Archivo", sans-serif; font-size: 11.5px; color: #6B6150; line-height: 1.5; margin-top: 14px; }
+  .note b { color: var(--ink); }
+
+  /* Imagery */
+  .imagery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .tile { height: 210px; position: relative; overflow: hidden; border-radius: 4px; border: 1px solid rgba(58,51,38,0.12); display: flex; align-items: center; justify-content: center; }
+  .tile .cap { position: absolute; left: 10px; right: 10px; bottom: 8px; font-family: "Archivo", sans-serif; font-size: 10px; color: #5E5645; line-height: 1.35; }
+  .tile.photo { background: linear-gradient(180deg, #F9E3C9, #EFB98D 55%, #C77B4C); }
+  .tile.photo .horizon { position: absolute; inset: auto 0 34% 0; height: 2px; background: rgba(58,51,38,0.25); }
+  .tile.arch { background: var(--sun); }
+  .tile.arch .arch-shape { width: 120px; height: 170px; border-radius: 70px 70px 4px 4px; background: linear-gradient(180deg, var(--orange), #C96640); position: relative; top: 20px; }
+  .tile.flat { background: #FFF9EF; align-items: flex-start; justify-content: flex-start; padding: 18px; }
+  .tile.flat .flat-names { font-family: "Great Vibes", cursive; font-size: 40px; line-height: 1.1; }
+  .tile.flat .flat-date { font-family: "Archivo", sans-serif; font-size: 9px; letter-spacing: 0.24em; text-transform: uppercase; margin-top: 6px; }
+
+  /* Wireframe */
+  .wire { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .wp { border: 1px solid rgba(58,51,38,0.3); border-radius: 18px; padding: 14px; background: rgba(255,249,239,0.55); }
+  .wp h4 { margin: 0 0 10px; font-family: "Archivo", sans-serif; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--orange-deep); font-weight: 600; }
+  .blk { border: 1px dashed rgba(58,51,38,0.35); border-radius: 8px; margin-top: 7px; padding: 6px 8px; font-family: "Archivo", sans-serif; font-size: 9.5px; color: #4E4637; background: rgba(253,241,227,0.8); }
+  .blk.hero { height: 70px; border-radius: 60px 60px 8px 8px; background: linear-gradient(160deg, #E9865C, var(--orange)); display: flex; align-items: center; justify-content: center; font-family: "Great Vibes", cursive; font-size: 22px; color: var(--ink); border-style: solid; }
+  .blk.img { height: 34px; background: linear-gradient(180deg, #F9E3C9, #EFB98D); border-style: solid; }
+  .blk.tall { height: 48px; }
+  .blk.btn { height: 22px; display: flex; align-items: center; justify-content: center; background: var(--orange); border: 0; border-radius: 999px; color: #2B251A; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; }
+
+  /* Why */
+  .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+  .why h5 { font-family: "Fraunces", serif; font-style: italic; font-weight: 300; font-size: 28px; color: var(--orange-deep); margin: 0 0 6px; }
+  .why p { font-size: 14px; line-height: 1.62; margin: 0; }
+
+  .foot { display: flex; justify-content: space-between; margin-top: 38px; font-family: "Archivo", sans-serif; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #6B6150; }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <div class="top">
+    <div>
+      <div class="kicker">Direction B</div>
+      <h1>L’été <em>en Beauce</em></h1>
+    </div>
+    <div>
+      <p class="concept">Une lettre d’été ouverte sur la table d’une cuisine : l’orange chaud du soleil de juillet, une sauge de jardin potager, un grand script pour les prénoms. La direction la plus chaleureuse et la plus émotionnelle des trois, pensée pour des invités qui viennent de loin.</p>
+      <div class="tags">
+        <span class="tag">Romantique</span>
+        <span class="tag">Lumière d’été</span>
+        <span class="tag">Script assumé</span>
+        <span class="tag">Chaleureux</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="band">
+    <div class="sun"></div>
+    <div class="script">Clémentine<span>&amp;</span>Louis</div>
+    <div class="under">
+      <span>Samedi 17 juillet 2027</span>
+      <span>Mairie de Talcy · 41370</span>
+      <span>15 h</span>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <h3>Palette</h3>
+  <div class="palette">
+    <div><div class="chip" style="background:#FDF1E3"></div><div class="sw-name">Crème solaire</div><div class="sw-hex">#FDF1E3</div><div class="sw-use">Fond principal.</div><div class="sw-aa">encre dessus 11,22:1 AAA</div></div>
+    <div><div class="chip" style="background:#F6DFC5"></div><div class="sw-name">Sable chaud</div><div class="sw-hex">#F6DFC5</div><div class="sw-use">Cartes, blocs secondaires.</div><div class="sw-aa">encre dessus ~10:1 AAA</div></div>
+    <div><div class="chip" style="background:#3A3326"></div><div class="sw-name">Encre brune</div><div class="sw-hex">#3A3326</div><div class="sw-use">Tout le texte, titres compris.</div><div class="sw-aa">sur crème 11,22:1 AAA</div></div>
+    <div><div class="chip" style="background:#8A9B7D"></div><div class="sw-name">Sauge douce</div><div class="sw-hex">#8A9B7D</div><div class="sw-use">Feuillages, aplats, séparateurs.</div><div class="sw-aa">sur crème 2,67:1 décor uniquement</div></div>
+    <div><div class="chip" style="background:#D9724A"></div><div class="sw-name">Orange chaud</div><div class="sw-hex">#D9724A</div><div class="sw-use">Bandeau, boutons, aplats.</div><div class="sw-aa">encre dessus 3,84:1 grand texte</div></div>
+    <div><div class="chip" style="background:#A64824"></div><div class="sw-name">Terracotta</div><div class="sw-hex">#A64824</div><div class="sw-use">Accent lisible : petits titres, liens.</div><div class="sw-aa">sur crème 5,28:1 AA texte normal</div></div>
+  </div>
+
+  <hr class="rule">
+
+  <h3>Typographie</h3>
+  <div class="specimen">
+    <div>
+      <div class="names">Clémentine <span class="amp">&amp;</span> Louis</div>
+      <div class="date"><b>Samedi 17 juillet 2027</b> · Mairie de Talcy</div>
+      <div class="h2-sample">Le jour J, <em>heure par heure</em></div>
+    </div>
+    <div>
+      <p class="para">Chers amis, nous avons la joie de vous convier à célébrer notre mariage à Talcy, le samedi 17&nbsp;juillet&nbsp;2027. Après la cérémonie à la mairie, nous vous donnons rendez-vous pour un dîner d’été sous les arbres.</p>
+      <p class="para">Merci de nous répondre avant le 1<sup>er</sup>&nbsp;mai 2027 : <i>le formulaire est ouvert</i>, et la FAQ répond aux questions les plus fréquentes.</p>
+      <div class="note"><b>Fraunces</b> (titres, texte) avec ses axes <b>SOFT</b> et <b>WONK</b> pour un côté un peu vivant, et <b>Great Vibes</b> réservé aux prénoms et à quelques mots. Fraunces par défaut est en 9pt Black : toujours déclarer le poids.</div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <h3>Direction d’images</h3>
+  <div class="imagery">
+    <div class="tile photo">
+      <div class="horizon"></div>
+      <svg width="160" height="120" viewBox="0 0 160 120" fill="none" stroke="#8A4A26" stroke-width="1.1">
+        <circle cx="118" cy="30" r="14" stroke="#FFF4E2"/>
+        <path d="M10 96c22-10 38-10 58 0s40 8 60-2" stroke="#6E5738"/>
+        <path d="M30 96V74M30 74c-8-2-10-10-6-16 8 2 10 8 10 16M30 82c8-2 10-10 6-16-8 2-10 8-10 16" stroke="#5F7054"/>
+      </svg>
+      <span class="cap">Photo d’été : champs de Beauce, lumière de fin de journée, grain doux</span>
+    </div>
+    <div class="tile arch">
+      <div class="arch-shape"></div>
+      <span class="cap">Arche orange en aplat : encadre un prénom, un chiffre, une photo</span>
+    </div>
+    <div class="tile flat">
+      <div>
+        <div class="flat-names">Clémentine<br>&amp; Louis</div>
+        <div class="flat-date">17 · 07 · 2027 · Talcy</div>
+      </div>
+      <span class="cap">Carte crème : script pour les prénoms, sans-serif pour la date</span>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <h3>Structure de page</h3>
+  <div class="wire">
+    <div class="wp">
+      <h4>Haut</h4>
+      <div class="blk">Menu minimal · trois ancres</div>
+      <div class="blk hero">Clémentine &amp; Louis</div>
+      <div class="blk">Date · lieu · heure</div>
+      <div class="blk img"></div>
+      <div class="blk">Notre histoire · texte chaleureux</div>
+    </div>
+    <div class="wp">
+      <h4>Milieu</h4>
+      <div class="blk">Le jour J · timeline souriante</div>
+      <div class="blk tall">Lieu &amp; accès · carte au clic<br>train Blois · voiture · covoiturage</div>
+      <div class="blk img"></div>
+      <div class="blk">Dress code · infos · FAQ</div>
+    </div>
+    <div class="wp">
+      <h4>Bas</h4>
+      <div class="blk">RSVP · grand appel</div>
+      <div class="blk btn">Répondre au formulaire</div>
+      <div class="blk">Question ? écrivez-nous</div>
+      <div class="blk hero" style="border-radius:8px">Merci !</div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <h3>Ce qui rend cette direction unique</h3>
+  <div class="why">
+    <div><h5>i.</h5><p>C’est la plus humaine : le script des prénoms porte toute l’émotion, et l’orange rappelle la lumière de juillet dans le Loir-et-Cher.</p></div>
+    <div><h5>ii.</h5><p>Les aplats orange et sauge structurent la page sans jamais servir de texte : les contrastes sont tenus par l’encre brune.</p></div>
+    <div><h5>iii.</h5><p>Elle accepte des photos ordinaires de famille : l’arche, le bandeau et le grain donnent une cohérence même à des images très différentes.</p></div>
+  </div>
+
+  <div class="foot">
+    <span>Clémentine &amp; Louis · 17 juillet 2027 · Talcy</span>
+    <span>Moodboard B · fonts : Fraunces + Great Vibes</span>
+  </div>
+
+</div>
+</body>
+</html>

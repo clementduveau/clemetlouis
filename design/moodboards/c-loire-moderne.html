@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Moodboard C - Loire moderne</title>
+<style>
+  @font-face { font-family: "EB Garamond"; src: url("../../assets/fonts/ttf/EBGaramond[wght].ttf"); font-weight: 400 800; }
+  @font-face { font-family: "EB Garamond"; src: url("../../assets/fonts/ttf/EBGaramond-Italic[wght].ttf"); font-weight: 400 800; font-style: italic; }
+  @font-face { font-family: "Work Sans"; src: url("../../assets/fonts/ttf/WorkSans[wght].ttf"); font-weight: 100 900; }
+
+  :root {
+    --paper: #F7F5F0; --ink: #26301F; --orange: #D4704A; --sage: #8FA183; --sage-deep: #5D6B52;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "EB Garamond", serif; -webkit-font-smoothing: antialiased; }
+  .board { width: 1440px; margin: 0 auto; padding: 60px 72px 44px; }
+  .sans { font-family: "Work Sans", sans-serif; }
+
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 56px; border-bottom: 1px solid rgba(38,48,31,0.3); padding-bottom: 30px; }
+  .kicker { font-family: "Work Sans", sans-serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--orange); font-weight: 500; }
+  h1 { font-family: "EB Garamond", serif; font-weight: 500; font-size: 88px; line-height: 0.95; margin: 18px 0 0; letter-spacing: -0.015em; }
+  h1 em { font-style: italic; }
+  .concept { max-width: 430px; font-size: 16.5px; line-height: 1.6; }
+  .tags { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag { font-family: "Work Sans", sans-serif; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid rgba(38,48,31,0.3); padding: 5px 10px; border-radius: 999px; }
+
+  h3 { font-family: "Work Sans", sans-serif; font-size: 10.5px; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 600; margin: 44px 0 16px; color: var(--sage-deep); display: flex; align-items: center; gap: 14px; }
+  h3 .num { color: var(--orange); }
+  h3::after { content: ""; flex: 1; height: 1px; background: rgba(38,48,31,0.2); }
+
+  /* Palette */
+  .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border: 1px solid rgba(38,48,31,0.25); }
+  .sw { border-right: 1px solid rgba(38,48,31,0.25); }
+  .sw:last-child { border-right: 0; }
+  .chip { height: 110px; }
+  .sw-body { padding: 12px 14px 16px; }
+  .sw-name { font-family: "Work Sans", sans-serif; font-size: 12px; font-weight: 600; }
+  .sw-hex { font-family: ui-monospace, monospace; font-size: 11px; color: #5E6658; margin-top: 2px; }
+  .sw-use { font-size: 12.5px; line-height: 1.45; margin-top: 6px; }
+  .sw-aa { font-family: "Work Sans", sans-serif; font-size: 9.5px; color: var(--orange); margin-top: 4px; line-height: 1.4; }
+
+  /* Hero typographic block */
+  .hero-typo { display: grid; grid-template-columns: 1fr 340px; gap: 64px; align-items: end; padding: 34px 0 38px; border-bottom: 1px solid rgba(38,48,31,0.3); }
+  .hero-names { font-size: 118px; line-height: 0.98; font-weight: 400; letter-spacing: -0.02em; }
+  .hero-names em { font-style: italic; }
+  .hero-names .amp { color: var(--orange); font-style: italic; padding: 0 12px; }
+  .hero-meta { font-family: "Work Sans", sans-serif; font-size: 11.5px; letter-spacing: 0.22em; text-transform: uppercase; line-height: 2.1; color: #44503C; }
+  .hero-meta b { color: var(--ink); font-weight: 600; }
+  .hero-meta .r { color: var(--orange); }
+  .mono { display: inline-flex; width: 74px; height: 74px; border: 1px solid var(--ink); border-radius: 50%; align-items: center; justify-content: center; font-family: "EB Garamond", serif; font-style: italic; font-size: 34px; margin-bottom: 18px; }
+
+  /* Specimen */
+  .specimen { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; }
+  .h2-sample { font-size: 46px; font-weight: 400; margin: 0 0 6px; }
+  .h2-sample em { color: var(--orange); }
+  .label-sample { font-family: "Work Sans", sans-serif; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--sage-deep); margin: 14px 0 0; }
+  .para { font-size: 17.5px; line-height: 1.7; margin: 0 0 14px; }
+  .para em { color: var(--orange); }
+  .note { font-family: "Work Sans", sans-serif; font-size: 11px; color: #5E6658; line-height: 1.55; margin-top: 16px; }
+  .note b { color: var(--ink); }
+
+  /* Composition strip: light + dark */
+  .dual { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0; border: 1px solid rgba(38,48,31,0.25); }
+  .dual .light { padding: 30px 34px; }
+  .dual .dark { background: var(--ink); color: var(--paper); padding: 30px 34px; display: flex; flex-direction: column; justify-content: space-between; }
+  .dual .dark .d-script { font-size: 54px; font-style: italic; color: var(--orange); }
+  .dual .dark .d-line { font-family: "Work Sans", sans-serif; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; margin-top: 10px; }
+  .dual .dark .d-small { font-size: 13px; line-height: 1.6; opacity: 0.9; margin-top: 18px; }
+  .tl { position: relative; padding-left: 26px; }
+  .tl::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 4px; width: 1px; background: rgba(38,48,31,0.4); }
+  .tl-item { position: relative; margin-bottom: 16px; font-size: 15px; }
+  .tl-item::before { content: ""; position: absolute; left: -24px; top: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
+  .tl-item b { font-family: "Work Sans", sans-serif; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; display: block; }
+  .tl-item span { color: #4A5542; }
+
+  /* Grid wireframe */
+  .grid-wire { display: grid; grid-template-columns: 90px repeat(4, 1fr); border-top: 1px solid rgba(38,48,31,0.3); border-left: 1px solid rgba(38,48,31,0.3); font-family: "Work Sans", sans-serif; font-size: 9.5px; }
+  .grid-wire > div { border-right: 1px solid rgba(38,48,31,0.3); border-bottom: 1px solid rgba(38,48,31,0.3); padding: 9px 10px; min-height: 40px; color: #4A5542; }
+  .grid-wire .head { color: var(--orange); text-transform: uppercase; letter-spacing: 0.16em; font-weight: 600; background: rgba(38,48,31,0.03); }
+  .grid-wire .sec { font-weight: 600; color: var(--ink); }
+  .grid-wire .span2 { grid-column: span 2; }
+  .grid-wire .span3 { grid-column: span 3; }
+  .grid-wire .dark-row { background: var(--ink); color: var(--paper); }
+
+  /* Why */
+  .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+  .why h5 { font-size: 30px; font-style: italic; font-weight: 400; color: var(--orange); margin: 0 0 6px; }
+  .why p { font-size: 14.5px; line-height: 1.6; margin: 0; }
+
+  .foot { display: flex; justify-content: space-between; margin-top: 40px; padding-top: 16px; border-top: 1px solid rgba(38,48,31,0.3); font-family: "Work Sans", sans-serif; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #5E6658; }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <div class="top">
+    <div>
+      <div class="kicker">Direction C</div>
+      <h1>Loire <em>moderne</em></h1>
+    </div>
+    <div>
+      <p class="concept">Une page d’architecture : grille stricte, grandes marges, un garamond humaniste et des labels sans-serif très espacés. L’orange et la sauge deviennent des signes graphiques précis plutôt que des ambiances. La direction la plus contemporaine et la plus sobre.</p>
+      <div class="tags">
+        <span class="tag">Éditorial</span>
+        <span class="tag">Géométrique</span>
+        <span class="tag">Contemporain</span>
+        <span class="tag">Sobre</span>
+      </div>
+    </div>
+  </div>
+
+  <h3><span class="num">01</span> Palette</h3>
+  <div class="palette">
+    <div class="sw"><div class="chip" style="background:#F7F5F0"></div><div class="sw-body"><div class="sw-name">Papier</div><div class="sw-hex">#F7F5F0</div><div class="sw-use">Fond clair.</div><div class="sw-aa">encre dessus 12,64:1 AAA</div></div></div>
+    <div class="sw"><div class="chip" style="background:#26301F"></div><div class="sw-body"><div class="sw-name">Vert forêt</div><div class="sw-hex">#26301F</div><div class="sw-use">Texte, et section sombre entière.</div><div class="sw-aa">papier dessus 12,64:1 AAA</div></div></div>
+    <div class="sw"><div class="chip" style="background:#8FA183"></div><div class="sw-body"><div class="sw-name">Sauge</div><div class="sw-hex">#8FA183</div><div class="sw-use">Filets, aplats, texte sur le sombre.</div><div class="sw-aa">sur papier 2,54:1 décor · sur sombre 4,98:1 AA</div></div></div>
+    <div class="sw"><div class="chip" style="background:#D4704A"></div><div class="sw-body"><div class="sw-name">Orange chaud</div><div class="sw-hex">#D4704A</div><div class="sw-use">Accents, italiques, puces de timeline.</div><div class="sw-aa">sur papier 3,10:1 grand texte · sur sombre 4,08:1 grand texte</div></div></div>
+    <div class="sw"><div class="chip" style="background:#5D6B52"></div><div class="sw-body"><div class="sw-name">Sauge profonde</div><div class="sw-hex">#5D6B52</div><div class="sw-use">Labels et titres de section lisibles.</div><div class="sw-aa">sur papier 5,22:1 AA texte normal</div></div></div>
+  </div>
+
+  <h3><span class="num">02</span> Typographie</h3>
+  <div class="hero-typo">
+    <div class="hero-names">Clémentine <span class="amp">&amp;</span> <em>Louis</em></div>
+    <div>
+      <div class="mono">C&amp;L</div>
+      <div class="hero-meta">
+        <div><b>Samedi 17 juillet 2027</b></div>
+        <div><span class="r">Mairie de Talcy</span> · 41370 Talcy</div>
+        <div>Cérémonie · 15 h</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="specimen" style="margin-top:34px">
+    <div>
+      <div class="h2-sample">Le jour J, <em>en quelques heures</em></div>
+      <div class="label-sample">Timeline · Infos pratiques · Dress code</div>
+      <p class="para" style="margin-top:18px">Chers amis, nous vous attendons à Talcy le samedi 17&nbsp;juillet&nbsp;2027 pour célébrer notre mariage. La cérémonie à la mairie débutera à 15&nbsp;h ; nous prolongerons ensuite la journée dans le village.</p>
+      <p class="para">Merci de nous confirmer votre présence avant le 1<sup>er</sup>&nbsp;mai 2027 : <em>le formulaire de réponse est en ligne</em>, et la FAQ répond aux questions les plus fréquentes.</p>
+    </div>
+    <div>
+      <div class="tl">
+        <div class="tl-item"><b>15 h 00</b><span>Cérémonie civile · Mairie de Talcy</span></div>
+        <div class="tl-item"><b>16 h 00</b><span>Vin d’honneur · jardins du village</span></div>
+        <div class="tl-item"><b>19 h 30</b><span>Dîner d’été</span></div>
+        <div class="tl-item"><b>23 h 00</b><span>Bal et derniers feux</span></div>
+      </div>
+      <div class="note"><b>EB Garamond</b> pour les titres et le texte, <b>Work Sans</b> pour les labels. Garamond est la référence du livre français : élégance sans effet, très lisible en petit corps.</div>
+    </div>
+  </div>
+
+  <h3><span class="num">03</span> Compositions claires et sombres</h3>
+  <div class="dual">
+    <div class="light">
+      <div class="h2-sample" style="font-size:38px;margin-bottom:10px">Une page, deux registres</div>
+      <div class="label-sample" style="margin-top:0">Sections alternées</div>
+      <p class="para" style="margin-top:14px;font-size:16px">Le fond papier porte l’essentiel du récit et des informations pratiques. La section sombre sert de respiration : le RSVP et les remerciements, là où l’attention doit monter d’un cran.</p>
+      <div class="label-sample" style="color:var(--orange)">Bouton · orange sur sombre</div>
+    </div>
+    <div class="dark">
+      <div>
+        <div class="d-script">Répondez-nous</div>
+        <div class="d-line">Avant le 1er mai 2027</div>
+      </div>
+      <div>
+        <div class="d-small">La sauge sur le vert forêt atteint 4,98:1 : c’est le seul fond où elle peut porter du texte courant.</div>
+        <div class="d-line" style="color:#8FA183">Sauge sur sombre · AA</div>
+      </div>
+    </div>
+  </div>
+
+  <h3><span class="num">04</span> Grille de page</h3>
+  <div class="grid-wire">
+    <div class="head">Section</div><div class="head span3">Contenu</div><div class="head">Rôle</div>
+    <div class="sec">Hero</div><div class="span3">Prénoms, date, lieu, heure · monogramme C&amp;L</div><div>papier</div>
+    <div class="sec">Notre histoire</div><div class="span3">Deux colonnes de texte, une photo pleine largeur</div><div>papier</div>
+    <div class="sec">Le jour J</div><div class="span3">Timeline verticale · heure en label, note en garamond</div><div>papier</div>
+    <div class="sec">Lieu &amp; accès</div><div class="span3">Carte au clic · adresse · train Blois · voiture</div><div>papier</div>
+    <div class="sec">Infos · dress · FAQ</div><div class="span3">Trois blocs en grille, accordéons pour la FAQ</div><div>papier</div>
+    <div class="sec">RSVP</div><div class="span3">Appel en italique + bouton vers le formulaire</div><div class="dark-row">sombre</div>
+    <div class="sec">Pied</div><div class="span3">Monogramme, contact, crédits</div><div>papier</div>
+  </div>
+
+  <h3><span class="num">05</span> Ce qui rend cette direction unique</h3>
+  <div class="why">
+    <div><h5>i.</h5><p>Elle traite les couleurs comme un système : chaque teinte a un rôle documenté, et la sauge trouve enfin un fond où elle peut porter du texte.</p></div>
+    <div><h5>ii.</h5><p>Le contraste clair/sombre donne du rythme sans animation, et la grille rend les informations pratiques très faciles à lire sur téléphone.</p></div>
+    <div><h5>iii.</h5><p>Elle est intemporelle et photographique : les grandes marges laissent toute la place aux images quand le couple fournira les siennes.</p></div>
+  </div>
+
+  <div class="foot">
+    <span>Clémentine &amp; Louis · 17 juillet 2027 · Talcy</span>
+    <span>Moodboard C · fonts : EB Garamond + Work Sans</span>
+  </div>
+
+</div>
+</body>
+</html>

@@ -2,249 +2,253 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Moodboard A — Le jardin de curé</title>
+<title>Moodboard A - Le jardin de curé</title>
 <style>
   @font-face { font-family: "Bodoni Moda"; src: url("../../assets/fonts/ttf/BodoniModa[opsz,wght].ttf"); font-weight: 400 900; }
   @font-face { font-family: "Bodoni Moda"; src: url("../../assets/fonts/ttf/BodoniModa-Italic[opsz,wght].ttf"); font-weight: 400 900; font-style: italic; }
   @font-face { font-family: "Archivo"; src: url("../../assets/fonts/ttf/Archivo[wdth,wght].ttf"); font-weight: 100 900; }
-
   :root {
-    --paper: #FAF3E7;
-    --cream: #F5EBD9;
-    --ink: #2E3A2C;
-    --sage: #7A8B6F;
-    --orange: #C9603A;
+    --paper: #FAF3E7; --cream: #F5EBD9; --ink: #2E3A2C;
+    --sage: #7A8B6F; --sage-deep: #55654C; --orange: #C9603A;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; }
   body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: "Archivo", sans-serif;
-    -webkit-font-smoothing: antialiased;
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: "Archivo", sans-serif; -webkit-font-smoothing: antialiased;
     background-image:
-      radial-gradient(ellipse at 20% 0%, rgba(122,139,111,0.10), transparent 55%),
-      radial-gradient(ellipse at 90% 100%, rgba(201,96,58,0.07), transparent 50%),
-      repeating-linear-gradient(0deg, rgba(46,58,44,0.018) 0 1px, transparent 1px 3px);
+      radial-gradient(ellipse 70% 40% at 15% 0%, rgba(122,139,111,0.10), transparent),
+      radial-gradient(ellipse 50% 35% at 95% 100%, rgba(201,96,58,0.06), transparent);
   }
-  .board { width: 1440px; margin: 0 auto; padding: 64px 84px 56px; }
+  .board { width: 1440px; margin: 0 auto; padding: 56px 72px 40px; }
 
-  /* frame */
-  .frame { border: 1px solid var(--sage); padding: 10px; position: relative; }
-  .frame-inner { border: 3px double var(--sage); padding: 64px 64px 48px; position: relative; }
+  /* Header */
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 48px; }
+  .dir-label { font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--orange); font-weight: 500; }
+  .dir-title { font-family: "Bodoni Moda", serif; font-weight: 450; font-size: 84px; line-height: 1; margin: 14px 0 0; }
+  .dir-title em { font-style: italic; }
+  .concept { max-width: 420px; font-size: 15px; line-height: 1.65; color: #3B4638; }
+  .tags { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid rgba(122,139,111,0.6); padding: 5px 10px; border-radius: 999px; color: var(--sage-deep); }
 
-  .kicker { font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--orange); font-weight: 500; }
-  h1 { font-family: "Bodoni Moda", serif; font-weight: 500; font-size: 88px; line-height: 1; margin: 18px 0 10px; letter-spacing: 0.01em; }
-  h1 em { font-style: italic; }
-  .lede { font-size: 19px; line-height: 1.55; max-width: 640px; color: #44503F; }
-  .meta { display: flex; gap: 36px; margin-top: 26px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage); }
-  .meta b { color: var(--ink); font-weight: 600; }
+  .hair { border: 0; border-top: 1px solid rgba(122,139,111,0.45); margin: 42px 0 36px; }
+  .hair.double { border-top: 3px double rgba(122,139,111,0.6); }
+  h3 { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--sage-deep); font-weight: 600; margin: 0 0 18px; font-family: "Archivo", sans-serif; }
 
-  .rule { border: 0; border-top: 1px solid rgba(122,139,111,0.55); margin: 44px 0; }
-  .rule.double { border-top: 3px double var(--sage); }
+  /* Palette */
+  .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .chip { height: 104px; border-radius: 2px; border: 1px solid rgba(46,58,44,0.14); }
+  .sw-name { font-size: 13px; font-weight: 600; margin-top: 10px; }
+  .sw-hex { font-family: ui-monospace, monospace; font-size: 11px; color: #5C6657; margin-top: 3px; letter-spacing: 0.05em; }
+  .sw-use { font-size: 11px; line-height: 1.45; color: #4A5545; margin-top: 6px; }
+  .sw-aa { font-size: 10px; color: var(--sage-deep); margin-top: 4px; line-height: 1.4; }
 
-  h2 { font-family: "Archivo", sans-serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--sage); font-weight: 600; margin: 0 0 22px; }
+  /* Type specimen */
+  .type-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 64px; }
+  .names { font-family: "Bodoni Moda", serif; font-size: 96px; line-height: 1.04; font-weight: 420; }
+  .names .amp { font-style: italic; color: var(--orange); padding: 0 12px; font-weight: 400; }
+  .date { margin-top: 20px; font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; color: #44503F; }
+  .date b { color: var(--ink); font-weight: 600; }
+  .display-alt { font-family: "Bodoni Moda", serif; font-style: italic; font-size: 30px; color: var(--sage-deep); margin-top: 14px; }
+  .body-sample { font-size: 16.5px; line-height: 1.75; color: #364133; margin: 0 0 16px; }
+  .cap-sample { font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--orange); font-weight: 600; }
+  .label-sample { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage-deep); margin-top: 8px; }
+  .fontnote { margin-top: 18px; font-size: 11.5px; color: #5C6657; line-height: 1.5; }
+  .fontnote b { color: var(--ink); }
 
-  /* palette */
-  .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
-  .swatch { }
-  .chip { height: 108px; border-radius: 2px; border: 1px solid rgba(46,58,44,0.12); }
-  .swatch-name { font-size: 13px; font-weight: 600; margin-top: 10px; }
-  .swatch-role { font-size: 11px; color: #5C6657; margin-top: 2px; line-height: 1.4; }
-  .swatch-hex { font-family: ui-monospace, monospace; font-size: 11px; margin-top: 6px; letter-spacing: 0.04em; }
-  .swatch-aa { font-size: 10px; color: var(--sage); margin-top: 2px; }
+  /* Ornaments */
+  .ornament-strip { display: flex; align-items: center; justify-content: space-between; gap: 24px; color: var(--sage); }
+  .ornament-strip .line { flex: 1; height: 1px; background: rgba(122,139,111,0.5); }
+  .ornament-strip svg { flex: 0 0 auto; }
 
-  /* specimen */
-  .specimen { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: start; }
-  .names { font-family: "Bodoni Moda", serif; font-size: 104px; line-height: 1.02; font-weight: 450; }
-  .names .amp { font-style: italic; font-weight: 400; color: var(--orange); padding: 0 10px; }
-  .date-line { font-size: 13px; letter-spacing: 0.34em; text-transform: uppercase; margin-top: 22px; color: #44503F; }
-  .date-line b { font-weight: 600; color: var(--ink); }
-  .para { font-size: 16.5px; line-height: 1.72; color: #3B4638; }
-  .para .drop { font-family: "Bodoni Moda", serif; float: left; font-size: 58px; line-height: 0.85; padding: 6px 10px 0 0; color: var(--orange); }
-  .section-title { font-family: "Bodoni Moda", serif; font-size: 44px; font-weight: 500; margin: 26px 0 4px; }
-  .section-title small { display: block; font-family: "Archivo", sans-serif; font-size: 11px; letter-spacing: 0.3em; color: var(--sage); margin-top: 8px; }
+  /* Imagery */
+  .imagery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .tile { position: relative; height: 200px; border: 1px solid rgba(46,58,44,0.15); background: var(--cream); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .tile .cap { position: absolute; left: 10px; right: 10px; bottom: 8px; font-size: 10px; line-height: 1.35; color: #5C6657; }
+  .tile svg { width: 88%; height: 82%; }
+  .tile.engrave { background: repeating-linear-gradient(45deg, rgba(122,139,111,0.08) 0 1px, transparent 1px 6px), var(--cream); }
+  .tile.paper { background:
+      radial-gradient(circle at 30% 20%, rgba(201,96,58,0.10), transparent 55%),
+      repeating-linear-gradient(0deg, rgba(46,58,44,0.03) 0 1px, transparent 1px 4px), var(--cream); }
 
-  /* ornaments */
-  .orn { position: absolute; color: var(--sage); opacity: 0.8; }
-  .orn.tl { top: 24px; left: 24px; }
-  .orn.tr { top: 24px; right: 24px; transform: scaleX(-1); }
-  .orn.bl { bottom: 24px; left: 24px; transform: scaleY(-1); }
-  .orn.br { bottom: 24px; right: 24px; transform: scale(-1,-1); }
-  .divider-orn { display: flex; align-items: center; gap: 18px; justify-content: center; color: var(--orange); margin: 34px 0; }
-  .divider-orn::before, .divider-orn::after { content: ""; height: 1px; background: rgba(122,139,111,0.6); flex: 1; max-width: 240px; }
+  /* Wireframe */
+  .wire { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .wp { border: 1px solid rgba(122,139,111,0.7); padding: 12px 12px 14px; background: rgba(255,255,255,0.25); }
+  .wp h4 { margin: 0 0 10px; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--orange); font-weight: 600; }
+  .blk { border: 1px dashed rgba(46,58,44,0.35); margin-top: 7px; padding: 5px 7px; font-size: 9.5px; letter-spacing: 0.06em; color: #4A5545; background: rgba(250,243,231,0.7); }
+  .blk.hero { height: 66px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+  .blk.hero .nm { font-family: "Bodoni Moda", serif; font-size: 17px; color: var(--ink); }
+  .blk.hero .dt { font-size: 8px; letter-spacing: 0.2em; text-transform: uppercase; }
+  .blk.img { height: 34px; background: repeating-linear-gradient(135deg, rgba(122,139,111,0.20) 0 5px, transparent 5px 10px); }
+  .blk.tall { height: 52px; }
+  .blk.btn { height: 20px; display: flex; align-items: center; justify-content: center; background: var(--orange); color: var(--paper); border: 0; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; }
 
-  /* wireframe */
-  .wire { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .wire-page { border: 1px solid var(--sage); padding: 14px 14px 18px; background: rgba(255,255,255,0.25); }
-  .wire-page .wp-title { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--orange); margin-bottom: 12px; }
-  .blk { border: 1px dashed rgba(46,58,44,0.4); margin-top: 8px; padding: 6px 8px; font-size: 10px; letter-spacing: 0.08em; color: #5C6657; background: rgba(245,235,217,0.5); }
-  .blk.center { text-align: center; }
-  .blk.hero { height: 74px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .blk.hero .big { font-family: "Bodoni Moda", serif; font-size: 18px; color: var(--ink); }
-  .blk.img { height: 40px; background: repeating-linear-gradient(135deg, rgba(122,139,111,0.18) 0 6px, transparent 6px 12px); }
-  .blk.tall { height: 58px; }
-
-  /* imagery */
-  .imagery { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
-  .tile { border: 1px solid rgba(46,58,44,0.15); height: 190px; position: relative; overflow: hidden; background: var(--cream); display: flex; align-items: center; justify-content: center; }
-  .tile .cap { position: absolute; bottom: 8px; left: 10px; right: 10px; font-size: 10px; letter-spacing: 0.06em; color: #5C6657; }
-  .tile svg { width: 80%; height: 80%; }
-
-  /* why */
+  /* Why */
   .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .why-item .n { font-family: "Bodoni Moda", serif; font-style: italic; font-size: 30px; color: var(--orange); }
-  .why-item p { font-size: 14.5px; line-height: 1.6; margin: 6px 0 0; color: #3B4638; }
+  .why h5 { font-family: "Bodoni Moda", serif; font-style: italic; font-weight: 400; font-size: 26px; color: var(--orange); margin: 0 0 6px; }
+  .why p { font-size: 13.5px; line-height: 1.6; margin: 0; color: #364133; }
 
-  .footer { display: flex; justify-content: space-between; align-items: baseline; margin-top: 44px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); }
+  .foot { display: flex; justify-content: space-between; margin-top: 40px; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage-deep); }
 </style>
 </head>
 <body>
 <div class="board">
-  <div class="frame"><div class="frame-inner">
 
-    <!-- ornaments -->
-    <svg class="orn tl" width="54" height="54" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.1">
-      <path d="M4 50 C 4 26 18 10 50 4" />
-      <path d="M14 38c-6-2-8-8-6-13 5 0 10 4 10 10"/>
-      <path d="M26 26c-5-3-6-9-3-13 4 1 8 6 7 12"/>
-      <circle cx="50" cy="4" r="2.4"/>
-    </svg>
-    <svg class="orn tr" width="54" height="54" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.1">
-      <path d="M4 50 C 4 26 18 10 50 4" />
-      <path d="M14 38c-6-2-8-8-6-13 5 0 10 4 10 10"/>
-      <path d="M26 26c-5-3-6-9-3-13 4 1 8 6 7 12"/>
-      <circle cx="50" cy="4" r="2.4"/>
-    </svg>
-    <svg class="orn bl" width="54" height="54" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.1">
-      <path d="M4 50 C 4 26 18 10 50 4" />
-      <path d="M14 38c-6-2-8-8-6-13 5 0 10 4 10 10"/>
-      <path d="M26 26c-5-3-6-9-3-13 4 1 8 6 7 12"/>
-      <circle cx="50" cy="4" r="2.4"/>
-    </svg>
-    <svg class="orn br" width="54" height="54" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.1">
-      <path d="M4 50 C 4 26 18 10 50 4" />
-      <path d="M14 38c-6-2-8-8-6-13 5 0 10 4 10 10"/>
-      <path d="M26 26c-5-3-6-9-3-13 4 1 8 6 7 12"/>
-      <circle cx="50" cy="4" r="2.4"/>
-    </svg>
-
-    <div class="kicker">Direction A · Moodboard</div>
-    <h1>Le jardin <em>de curé</em></h1>
-    <p class="lede">Une invitation à la française, imprimée sur papier crème, encadrée d’un filet de sauge. Botanique gravée, typographie didone, orange chaud réservé aux détails qui comptent.</p>
-    <div class="meta">
-      <span><b>Ton</b> · cérémonieux, chaleureux, fait main</span>
-      <span><b>Couleur dominante</b> · sauge</span>
-      <span><b>Complexité</b> · sobre</span>
+  <div class="top">
+    <div>
+      <div class="dir-label">Direction A</div>
+      <h1 class="dir-title">Le jardin <em>de curé</em></h1>
     </div>
-
-    <hr class="rule double">
-
-    <h2>Palette</h2>
-    <div class="palette">
-      <div class="swatch"><div class="chip" style="background:#FAF3E7"></div><div class="swatch-name">Paper</div><div class="swatch-role">Fond principal, texte sombre dessus</div><div class="swatch-hex">#FAF3E7</div><div class="swatch-aa">encre dessus 10,83:1 AA</div></div>
-      <div class="swatch"><div class="chip" style="background:#F5EBD9"></div><div class="swatch-name">Cream</div><div class="swatch-role">Cartes, tuiles, zones secondaires</div><div class="swatch-hex">#F5EBD9</div><div class="swatch-aa">encre dessus 9,9:1 AA</div></div>
-      <div class="swatch"><div class="chip" style="background:#2E3A2C"></div><div class="swatch-name">Ink</div><div class="swatch-role">Tout le texte courant et les titres</div><div class="swatch-hex">#2E3A2C</div><div class="swatch-aa">sur paper 10,83:1 AAA</div></div>
-      <div class="swatch"><div class="chip" style="background:#7A8B6F"></div><div class="swatch-name">Sage</div><div class="swatch-role">Filets, ornements, labels ; jamais du texte fin</div><div class="swatch-hex">#7A8B6F</div><div class="swatch-aa">sur paper 3,31:1 grand texte</div></div>
-      <div class="swatch"><div class="chip" style="background:#C9603A"></div><div class="swatch-name">Orange chaud</div><div class="swatch-role">Accents, esperluette, chiffres, petits titres</div><div class="swatch-hex">#C9603A</div><div class="swatch-aa">sur paper 3,65:1 grand texte</div></div>
-    </div>
-
-    <div class="divider-orn">
-      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="13" cy="13" r="4"/><path d="M13 1v6M13 19v6M1 13h6M19 13h6"/></svg>
-    </div>
-
-    <h2>Typographie</h2>
-    <div class="specimen">
-      <div>
-        <div class="names">Clémentine<span class="amp">&amp;</span>Louis</div>
-        <div class="date-line"><b>Samedi 17 juillet 2027</b> · Mairie de Talcy · 41370</div>
-        <div class="section-title">Le jour J<small>Timeline · petits caractères très espacés</small></div>
-      </div>
-      <div>
-        <p class="para"><span class="drop">C</span>hers amis, chers proches, nous avons la joie de vous convier à notre mariage, célébré à la mairie de Talcy le samedi 17&nbsp;juillet&nbsp;2027. Après une cérémonie courte et lumineuse, nous prolongerons la journée dans le village, entre vignes et pierres de tuffeau.</p>
-        <p class="para">Merci de nous confirmer votre présence avant le 1<sup>er</sup>&nbsp;mai 2027&nbsp;: le formulaire est en ligne, et la FAQ répond aux questions les plus fréquentes.</p>
+    <div>
+      <p class="concept">Une invitation imprimée à la française : papier crème texturé, cadre à double filet, gravures botaniques et typographie didone. La sauge porte l’ambiance, l’orange chaud ne s’allume que sur les détails qui comptent. C’est la direction la plus cérémonieuse et la plus intemporelle des trois.</p>
+      <div class="tags">
+        <span class="tag">Botanique</span>
+        <span class="tag">Éditorial</span>
+        <span class="tag">Ceremonieux</span>
+        <span class="tag">Papier &amp; encre</span>
       </div>
     </div>
+  </div>
 
-    <hr class="rule">
+  <hr class="hair double">
 
-    <h2>Structure de page</h2>
-    <div class="wire">
-      <div class="wire-page">
-        <div class="wp-title">Haut de page</div>
-        <div class="blk center">Menu · ancres</div>
-        <div class="blk hero center"><span class="big">Cl&nbsp;&amp;&nbsp;L</span><span>17 · 07 · 2027</span></div>
-        <div class="blk img"></div>
-        <div class="blk center">Notre histoire</div>
-        <div class="blk tall center">Photo · texte 2 col.</div>
-      </div>
-      <div class="wire-page">
-        <div class="wp-title">Milieu</div>
-        <div class="blk center">Le jour J</div>
-        <div class="blk tall">Timeline verticale · heure, lieu, note</div>
-        <div class="blk img"></div>
-        <div class="blk center">Lieu &amp; accès</div>
-        <div class="blk">Carte au clic · adresse · train</div>
-      </div>
-      <div class="wire-page">
-        <div class="wp-title">Bas de page</div>
-        <div class="blk center">Infos pratiques</div>
-        <div class="blk">Dress code · FAQ</div>
-        <div class="blk center">RSVP</div>
-        <div class="blk" style="height:44px;display:flex;align-items:center;justify-content:center">Bouton → Google Form</div>
-        <div class="blk center">Pied de page · monogramme</div>
-      </div>
+  <h3>Palette</h3>
+  <div class="palette">
+    <div>
+      <div class="chip" style="background:#FAF3E7"></div>
+      <div class="sw-name">Papier</div><div class="sw-hex">#FAF3E7</div>
+      <div class="sw-use">Fond du site. Tout texte sombre dessus.</div>
+      <div class="sw-aa">encre dessus : 10,83:1 (AAA)</div>
     </div>
-
-    <hr class="rule">
-
-    <h2>Direction d’images</h2>
-    <div class="imagery">
-      <div class="tile">
-        <svg viewBox="0 0 200 160" fill="none" stroke="#7A8B6F" stroke-width="1.2">
-          <path d="M100 150C100 90 96 40 80 12"/>
-          <path d="M96 120c-24-4-36-20-34-40 22 2 36 16 36 40"/>
-          <path d="M100 96c24-6 34-22 32-42-22 4-34 18-34 42"/>
-          <path d="M92 70c-18-4-26-16-24-32 16 4 26 14 26 32"/>
-          <path d="M98 44c14-6 20-16 18-30-13 4-20 12-20 30"/>
-          <circle cx="78" cy="10" r="3.2" fill="#C9603A" stroke="none"/>
-        </svg>
-        <span class="cap">Gravure botanique, trait fin sauge</span>
-      </div>
-      <div class="tile" style="background:repeating-linear-gradient(45deg, rgba(201,96,58,0.10) 0 2px, transparent 2px 7px), #F5EBD9;">
-        <svg viewBox="0 0 200 160" fill="none" stroke="#C9603A" stroke-width="1">
-          <rect x="30" y="30" width="140" height="100"/>
-          <rect x="40" y="40" width="120" height="80"/>
-          <path d="M100 44c-10 16-10 36 0 52 10-16 10-36 0-52z"/>
-          <circle cx="100" cy="112" r="6"/>
-        </svg>
-        <span class="cap">Papier texturé, cadre double filet</span>
-      </div>
-      <div class="tile" style="background:#F5EBD9">
-        <svg viewBox="0 0 200 160" fill="none" stroke="#2E3A2C" stroke-width="1">
-          <path d="M20 140h160M40 140V70l60-40 60 40v70" stroke="#7A8B6F"/>
-          <path d="M80 140v-40h40v40" stroke="#7A8B6F"/>
-          <circle cx="100" cy="60" r="10" stroke="#C9603A"/>
-        </svg>
-        <span class="cap">Photo du village : mairie, château, jardins</span>
-      </div>
+    <div>
+      <div class="chip" style="background:#F5EBD9"></div>
+      <div class="sw-name">Crème</div><div class="sw-hex">#F5EBD9</div>
+      <div class="sw-use">Cartes, panneaux alternés, tuiles d’images.</div>
+      <div class="sw-aa">encre dessus : 10,11:1 (AAA)</div>
     </div>
-
-    <hr class="rule">
-
-    <h2>Pourquoi cette direction</h2>
-    <div class="why">
-      <div class="why-item"><div class="n">i.</div><p>Elle lit comme un faire-part : le cadre, la didone et les ornements disent « mariage » sans tomber dans le rose poudré.</p></div>
-      <div class="why-item"><div class="n">ii.</div><p>La sauge domine, l’orange ponctue. Les deux couleurs tiennent leur rôle sans jamais porter de texte fin.</p></div>
-      <div class="why-item"><div class="n">iii.</div><p>Elle vieillit bien : rien ne dépend d’une mode de 2026, et elle accepte aussi bien des gravures que les vraies photos du couple.</p></div>
+    <div>
+      <div class="chip" style="background:#2E3A2C"></div>
+      <div class="sw-name">Encre verte</div><div class="sw-hex">#2E3A2C</div>
+      <div class="sw-use">Titres et texte courant. Jamais remplacé par la sauge.</div>
+      <div class="sw-aa">sur papier : 10,83:1 (AAA)</div>
     </div>
-
-    <div class="footer">
-      <span>Clémentine &amp; Louis · 17 juillet 2027 · Talcy</span>
-      <span>Fonts · Bodoni Moda + Archivo</span>
+    <div>
+      <div class="chip" style="background:#7A8B6F"></div>
+      <div class="sw-name">Sauge</div><div class="sw-hex">#7A8B6F</div>
+      <div class="sw-use">Filets, cadres, ornements, fonds de zones. Pas de texte fin.</div>
+      <div class="sw-aa">sur papier : 3,31:1 (grand texte)</div>
     </div>
+    <div>
+      <div class="chip" style="background:#C9603A"></div>
+      <div class="sw-name">Orange chaud</div><div class="sw-hex">#C9603A</div>
+      <div class="sw-use">Esperluette, chiffres, petits titres, boutons.</div>
+      <div class="sw-aa">sur papier : 3,65:1 (grand texte, UI)</div>
+    </div>
+  </div>
 
-  </div></div>
+  <hr class="hair">
+
+  <h3>Typographie</h3>
+  <div class="type-grid">
+    <div>
+      <div class="names">Clémentine<span class="amp">&amp;</span>Louis</div>
+      <div class="date"><b>Samedi 17 juillet 2027</b> · Mairie de Talcy · 41370</div>
+      <div class="display-alt">Le jour J, au fil des heures</div>
+    </div>
+    <div>
+      <p class="body-sample">Chers amis, chers proches, nous avons la joie de vous convier à notre mariage, célébré à la mairie de Talcy le samedi 17&nbsp;juillet&nbsp;2027. Après une cérémonie courte et lumineuse, nous prolongerons la journée dans le village, entre vignes et pierres de tuffeau.</p>
+      <p class="body-sample">Merci de nous confirmer votre présence avant le 1<sup>er</sup>&nbsp;mai&nbsp;2027&nbsp;: le formulaire est en ligne, et la FAQ répond aux questions les plus fréquentes.</p>
+      <div class="cap-sample">RSVP · avant le 1<sup>er</sup> mai 2027</div>
+      <div class="label-sample">Infos pratiques · Lieu et accès · Dress code</div>
+      <div class="fontnote"><b>Bodoni Moda</b> (titres, prénoms, chiffres) + <b>Archivo</b> (texte courant, labels). Bodoni a un axe optique : les grandes tailles gardent des déliés fins, les petites restent lisibles. Archivo par défaut est en SemiBold : toujours préciser le poids.</div>
+    </div>
+  </div>
+
+  <hr class="hair">
+
+  <div class="ornament-strip">
+    <div class="line"></div>
+    <svg width="54" height="30" viewBox="0 0 54 30" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2 15c8 0 14-6 16-13M2 15h50M52 15c-8 0-14 6-16 13"/><circle cx="27" cy="15" r="4"/></svg>
+    <div class="line"></div>
+  </div>
+
+  <hr class="hair">
+
+  <h3>Direction d’images</h3>
+  <div class="imagery">
+    <div class="tile engrave">
+      <svg viewBox="0 0 200 150" fill="none" stroke="#7A8B6F" stroke-width="1.2">
+        <path d="M100 140C100 84 96 38 80 12"/>
+        <path d="M96 112c-24-4-36-20-34-40 22 2 36 16 36 40"/>
+        <path d="M100 90c24-6 34-22 32-42-22 4-34 18-34 42"/>
+        <path d="M92 64c-18-4-26-16-24-32 16 4 26 14 26 32"/>
+        <path d="M98 40c14-6 20-16 18-30-13 4-20 12-20 30"/>
+        <circle cx="78" cy="10" r="3.2" fill="#C9603A" stroke="none"/>
+      </svg>
+      <span class="cap">Gravure botanique au trait fin, encre sauge, un détail orange</span>
+    </div>
+    <div class="tile paper">
+      <svg viewBox="0 0 200 150" fill="none" stroke="#C9603A" stroke-width="1">
+        <rect x="28" y="22" width="144" height="106"/>
+        <rect x="36" y="30" width="128" height="90"/>
+        <path d="M100 36c-9 15-9 34 0 49 9-15 9-34 0-49z"/>
+        <circle cx="100" cy="99" r="6"/>
+      </svg>
+      <span class="cap">Cadre double filet, papier texturé, monogramme gravé</span>
+    </div>
+    <div class="tile">
+      <svg viewBox="0 0 200 150" fill="none" stroke="#2E3A2C" stroke-width="1">
+        <path d="M20 132h160M42 132V66l58-38 58 38v66" stroke="#7A8B6F"/>
+        <path d="M82 132v-38h36v38" stroke="#7A8B6F"/>
+        <circle cx="100" cy="54" r="9" stroke="#C9603A"/>
+        <path d="M12 132h176" stroke="#C9603A"/>
+      </svg>
+      <span class="cap">Photos du lieu : mairie, château, jardins de Talcy</span>
+    </div>
+  </div>
+
+  <hr class="hair">
+
+  <h3>Structure de page</h3>
+  <div class="wire">
+    <div class="wp">
+      <h4>Haut</h4>
+      <div class="blk">Menu · ancres discrètes</div>
+      <div class="blk hero"><span class="nm">Clémentine &amp; Louis</span><span class="dt">17 · 07 · 2027</span></div>
+      <div class="blk img"></div>
+      <div class="blk">Notre histoire · texte + photo</div>
+      <div class="blk tall">Citation en italique, grande<br>sur fond crème</div>
+    </div>
+    <div class="wp">
+      <h4>Milieu</h4>
+      <div class="blk">Le jour J · timeline verticale<br>heure · lieu · note</div>
+      <div class="blk img"></div>
+      <div class="blk tall">Lieu et accès · carte au clic<br>adresse · train · voiture</div>
+      <div class="blk">Infos pratiques · dress code</div>
+      <div class="blk">FAQ · accordéons</div>
+    </div>
+    <div class="wp">
+      <h4>Bas</h4>
+      <div class="blk">RSVP · invitation à répondre</div>
+      <div class="blk btn">Répondre avant le 1er mai</div>
+      <div class="blk img"></div>
+      <div class="blk hero"><span class="nm">C &amp; L</span><span class="dt">Monogramme</span></div>
+    </div>
+  </div>
+
+  <hr class="hair">
+
+  <h3>Ce qui rend cette direction unique</h3>
+  <div class="why">
+    <div><h5>i.</h5><p>Elle lit comme un faire-part : cadre, didone, ornements. On comprend « mariage » avant même de lire un mot, sans tomber dans le rose poudré.</p></div>
+    <div><h5>ii.</h5><p>La sauge domine, l’orange ponctue. Chaque couleur tient un rôle précis, et le texte fin reste toujours en encre sombre.</p></div>
+    <div><h5>iii.</h5><p>Elle vieillit bien : rien ne dépend d’une mode de 2026, et elle accepte aussi bien des gravures que les vraies photos du couple.</p></div>
+  </div>
+
+  <div class="foot">
+    <span>Clémentine &amp; Louis · 17 juillet 2027 · Talcy</span>
+    <span>Moodboard A · fonts : Bodoni Moda + Archivo</span>
+  </div>
+
 </div>
 </body>
 </html>
