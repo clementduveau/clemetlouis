@@ -21,7 +21,7 @@ All glyph-coverage claims in this report were verified against the actual font b
 
 ## 1. Font pairing proposals
 
-Licence note: every family below ships with an `OFL.txt` (SIL Open Font License 1.1) in its `google/fonts` directory (verified by listing each directory, see Sources). The OFL explicitly permits use "in books, posters, artwork, logos, and on websites" with no acknowledgement required ([openfontlicense.org](https://openfontlicense.org/)). Modifying or subsetting an OFL font that declares a Reserved Font Name (RFN) and *redistributing* it requires renaming; hosting a private subset on your own S3 bucket for your own page is ordinary use. Each family's RFN/copyright string is in its `METADATA.pb` (linked in Sources).
+Licence note: every family below ships with an `OFL.txt` (SIL Open Font License 1.1) in its `google/fonts` directory (verified by listing each directory, see Sources). The OFL permits use, study, modification, embedding and redistribution freely, subject to two conditions that bind a **public** page: (1) **Condition 2** — "each copy contains the above copyright notice and this license"; (2) **Condition 3** — "No Modified Version of the Font Software may use the Reserved Font Name(s)". The OFL's definition of *Modified Version* explicitly includes "changing formats", so converting a TTF to WOFF2 or subsetting it is a modification — and serving self-hosted fonts to site visitors *is* redistribution. The full compliant recipe is in §5.0. Three fonts in this report declare a Reserved Font Name (RFN): **Playfair Display** ("Playfair Display"), **Parisienne** ("Parisienne") and **Petit Formal Script** ("Petit Formal Script"). The recommended pairing (**Bodoni Moda + Archivo**) declares none — this is deliberate, so you can subset and convert it without any renaming obligation. Each family's copyright/RFN line is at the top of its `OFL.txt` (linked in Sources).
 
 Download URLs: the reliable source for the web-ready master files is the `ofl/<family>/` directory of `github.com/google/fonts` (these are the files Google Fonts itself subsets from). Browse URL pattern: `https://github.com/google/fonts/tree/main/ofl/<dirname>`. Raw download URL pattern: `https://raw.githubusercontent.com/google/fonts/main/ofl/<dirname>/<file>`. These TTFs are variable masters; convert/subset them to WOFF2 as described in §5.
 
@@ -56,18 +56,18 @@ Character: Playfair's Scotch-Roman contrast reads "wedding stationery" instantly
 | Style files | `Fraunces[SOFT,WONK,opsz,wght].ttf`, `Fraunces-Italic[SOFT,WONK,opsz,wght].ttf` | `GreatVibes-Regular.ttf` (single static face) |
 | Weights / styles | Variable: `wght` 100–900, `opsz` 9–144, `SOFT` 0–100, `WONK` 0–1; upright + italic | Regular only (2,025 glyphs) |
 | Variable? | Yes (4 axes) | No |
-| Figures | Single figure set (lining); **no `onum`/`lnum`/`tnum` features** — GSUB contains only `liga`, `ss01`, `case` | Lining default, `onum`/`lnum`/`tnum`/`pnum` present |
+| Figures | Single figure set (lining); **no `onum`/`lnum`/`tnum` features** — GSUB contains only `liga`, `ss01`, `case` (plus the required `rvrn`) | Lining default; `onum` and `lnum` only (**no `tnum`/`pnum`**) |
 | Glyph count | 698 | 2,025 |
 
 Browse: [github.com/google/fonts/tree/main/ofl/fraunces](https://github.com/google/fonts/tree/main/ofl/fraunces) · [github.com/google/fonts/tree/main/ofl/greatvibes](https://github.com/google/fonts/tree/main/ofl/greatvibes)
-Raw: `.../ofl/fraunces/Fraunces%5BSOFT%2CWONK%2Copsz%2Cwght%5D.ttf` (+ `-Italic`); `.../ofl/greatvibes/GreatVibes-Regular.ttf`
+Raw: `.../ofl/fraunces/Fraunces%5BSOFT%2CWONK%2Copsz%2Cwght%5D.ttf` and `Fraunces-Italic%5BSOFT%2CWONK%2Copsz%2Cwght%5D.ttf`; `.../ofl/greatvibes/GreatVibes-Regular.ttf`
 Specimens: [fraunces.undercase.xyz](https://fraunces.undercase.xyz) (minisite URL declared in Fraunces' METADATA), [fonts.google.com/specimen/Great+Vibes](https://fonts.google.com/specimen/Great+Vibes)
 
 Character: Fraunces' `SOFT` axis (softened terminals) and `WONK` axis (swollen, wonky glyphs) are the "creative" knob — `SOFT 100, WONK 1` at large `opsz` is warm and slightly playful, a good match for warm orange and sage green. Great Vibes is the classic flowing wedding script (its own description: "over 2000 glyphs, with smooth connecting ligatures"). Use the script **only for the two names and section kickers** — never for sentences.
 
 **Implementation warning (verified in the binary):** the shipped Fraunces file's default instance is **"Fraunces 9pt Black"** — `wght` default 900, `WONK` default 1 (`fvar` defaults + `post_script_name: "Fraunces-9ptBlack"` in METADATA). Declare explicit `font-weight`, and set `font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144` for display use.
 
-Alternate scripts (both verified as alternatives, see §2): [Parisienne](https://github.com/google/fonts/tree/main/ofl/parisienne) (Astigmatic, OFL, static Regular, 432+ glyphs) and [Petit Formal Script](https://github.com/google/fonts/tree/main/ofl/petitformalscript) (OFL, static Regular) — both lack U+202F only.
+Alternate scripts (both verified as alternatives, see §2): [Parisienne](https://github.com/google/fonts/tree/main/ofl/parisienne) (Astigmatic, OFL, RFN "Parisienne", static Regular, 372 glyphs) and [Petit Formal Script](https://github.com/google/fonts/tree/main/ofl/petitformalscript) (OFL, RFN "Petit Formal Script", static Regular, 432 glyphs) — both lack U+202F only.
 
 ### Pairing C — Modern didone + grotesque
 
@@ -84,7 +84,7 @@ Alternate scripts (both verified as alternatives, see §2): [Parisienne](https:/
 | Glyph count | 563 | 834 |
 
 Browse: [github.com/google/fonts/tree/main/ofl/bodonimoda](https://github.com/google/fonts/tree/main/ofl/bodonimoda) · [github.com/google/fonts/tree/main/ofl/archivo](https://github.com/google/fonts/tree/main/ofl/archivo)
-Raw: `.../ofl/bodonimoda/BodoniModa%5Bopsz%2Cwght%5D.ttf` (+ `-Italic`); `.../ofl/archivo/Archivo%5Bwdth%2Cwght%5D.ttf`
+Raw: `.../ofl/bodonimoda/BodoniModa%5Bopsz%2Cwght%5D.ttf` and `BodoniModa-Italic%5Bopsz%2Cwght%5D.ttf`; `.../ofl/archivo/Archivo%5Bwdth%2Cwght%5D.ttf` and `Archivo-Italic%5Bwdth%2Cwght%5D.ttf`
 Specimens: [fonts.google.com/specimen/Bodoni+Moda](https://fonts.google.com/specimen/Bodoni+Moda), [fonts.google.com/specimen/Archivo](https://fonts.google.com/specimen/Archivo)
 
 Character: true didone contrast (hairline serifs, vertical stress) = château-invitation elegance; the `opsz` axis keeps it sturdy at small sizes (use `opsz ≥ 36` for the hero, let the browser's automatic optical sizing handle text). Archivo's `wdth` axis is useful for tight uppercase labels ("INFOS PRATIQUES"). Note Archivo's shipped default instance is SemiBold 600 — set `font-weight: 400` explicitly for body text.
@@ -97,7 +97,7 @@ Character: true didone contrast (hairline serifs, vertical stress) = château-in
 |---|---|---|
 | Designer / foundry | Georg Duffner & Octavio Pardo | Juan Pablo del Peral / Huerta Tipográfica (HT Fonts) |
 | Licence | OFL 1.1 | OFL 1.1 |
-| Style files | `EBGaramond[wght].ttf`, `EBGaramond-Italic[wght].ttf` | 18 static files: `AlegreyaSans-{Thin,Light,Regular,Medium,Bold,ExtraBold,Black}{,Italic}.ttf` |
+| Style files | `EBGaramond[wght].ttf`, `EBGaramond-Italic[wght].ttf` | 14 static files: `AlegreyaSans-{Thin,Light,Regular,Medium,Bold,ExtraBold,Black}{,Italic}.ttf` |
 | Weights / styles | Variable `wght` 400–800, upright + italic | Static: 100/300/400/500/700/800/900 + italics |
 | Variable? | Yes | No (static family) |
 | Figures | Lining default; `onum` (→ old-style), `lnum`, `tnum`, `pnum` | **Old-style by default**; `onum`, `lnum`, `tnum`, `pnum` present |
@@ -134,7 +134,7 @@ Character: Claude Garamond is *the* French book face; EB Garamond is his most co
 
 Additional checks: Fraunces-Italic ❌ U+202F (everything else ✅). Parisienne ✅ everything except U+202F. Petit Formal Script ✅ everything except U+202F.
 
-**Google-served WOFF2 subsets (the files a browser would fetch from Google Fonts):** Playfair Display latin (21.8 KB) and latin-ext, EB Garamond latin (23.8 KB) and latin-ext, Fraunces latin (18.0 KB) and latin-ext, Karla latin (13.1 KB) and latin-ext, **and even Great Vibes latin (42.8 KB) and latin-ext: none contains U+202F**, although Google's `unicode-range` for the latin subset advertises `U+2000-206F` (which includes U+202F). Verified exact `unicode-range` string served for the latin subset:
+**Google-served WOFF2 subsets (the files a browser would fetch from Google Fonts):** Playfair Display latin (38.4 KB), EB Garamond latin (44.3 KB), Fraunces latin (121 KB), Karla latin (32.1 KB), **and Great Vibes latin (42.8 KB): none contains U+202F**, although Google's `unicode-range` for the latin subset advertises `U+2000-206F` (which includes U+202F). Verified exact `unicode-range` string served for the latin subset:
 
 ```
 U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
@@ -150,7 +150,7 @@ Determined from GSUB substitution direction (e.g. Playfair's `onum` maps `zero.l
 | Playfair Display | **old-style** | ✅ | ✅ | ❌ | ❌ |
 | Karla | lining | ✅ | ✅ | ✅ | ✅ |
 | Fraunces | single figure set | ❌ | ❌ | ❌ | ❌ |
-| Great Vibes | lining | ✅ | ✅ | ✅ | ✅ |
+| Great Vibes | lining | ✅ | ✅ | ❌ | ❌ |
 | Bodoni Moda | lining | ✅ | ✅ | ✅ | ✅ |
 | Archivo | lining | ✅ | ✅ | ✅ | ✅ (+`zero`) |
 | EB Garamond | lining | ✅ | ✅ | ✅ | ✅ |
@@ -161,7 +161,7 @@ Practical consequence: in the hero, `samedi 17 juillet 2027` set in Playfair Dis
 
 ### Ligatures and OpenType quality
 
-`liga` (standard ligatures: fi, fl) is present in every tested font; `dlig`/`calt` in most. Playfair Display, Bodoni Moda and EB Garamond additionally ship `smcp` (small caps) and `dlig`; EB Garamond adds `swsh` (swash) alternate characters — useful for an ornamental ampersand or initial. Fraunces is minimal (`liga`, `ss01`, `case`).
+`liga` (standard ligatures: fi, fl) is present in every tested font; `dlig`/`calt` in most. Playfair Display, Bodoni Moda and EB Garamond additionally ship `smcp` (small caps) and `dlig`; EB Garamond adds `swsh` (swash) alternate characters — useful for an ornamental ampersand or initial. Fraunces is minimal (`liga`, `ss01`, `case`, plus the required `rvrn`).
 
 ### Marked UNVERIFIED
 
@@ -187,7 +187,7 @@ Practical consequence: in the hero, `samedi 17 juillet 2027` set in Playfair Dis
 | En dash | U+2013 `–` | `&ndash;` | incise " – comme ceci – " |
 | Degree | U+00B0 `°` | `&deg;` | 20 °C |
 
-Never use the typewriter apostrophe U+0027 `'` or straight quotes `"`. The straight apostrophe is the single most visible typography error on French wedding sites (names like "Aujourd'hui" pop up in three different shapes).
+In French prose, use the typographic apostrophe U+2019 `’` and French guillemets — not the typewriter apostrophe U+0027 `'` or straight quotes `"`. The straight apostrophe is the single most visible typography error on French wedding sites (names like "Aujourd'hui" pop up in three different shapes). Exception: leave straight quotes untouched inside code, URLs, e-mail addresses and any non-French quoted text — quote choice there is editorial context, not a typography error.
 
 ### 3.2 Spaces before `; : ! ?` and inside « »
 
@@ -195,7 +195,7 @@ French typographic code puts a *narrow* no-break space before the "double" punct
 
 Web-pragmatic rule ([qodop fiche](https://qodop.com/fiches-pratiques/espaces-insecables), a contribution guide written for web editors): "En typographie soignée, c'est une espace fine insécable … ; l'espace insécable classique est acceptée sur le web" — the full-width NBSP is acceptable on the web, because what actually matters is that the sign never gets orphaned at a line start.
 
-**This page's rule (recommended, given §2's coverage finding): use U+00A0 (`&nbsp;`) everywhere a non-breaking space is needed, and do not use U+202F at all.** The width difference between NBSP and NNBSP is imperceptible at body size; the layout damage from a fallback-font space is not.
+**This page's rule (recommended, given §2's coverage finding): use U+00A0 (`&nbsp;`) everywhere a non-breaking space is needed, and do not use U+202F at all.** U+00A0 is a full-width space (same width as an ordinary space); U+202F is narrower. NBSP is therefore **not** a width-for-width substitute for the print fine space — it is a pragmatic web substitute that preserves the non-breaking behaviour (the sign stays glued to the preceding word). What this page avoids by the swap is the real damage: a fallback-system-font space with foreign metrics.
 
 Implementation:
 
@@ -217,7 +217,7 @@ Replace every `'` (U+0027) with `’` (U+2019), with **no space** around it (per
 
 ### 3.4 Guillemets
 
-Space **inside** the quotes (NBSP after `«`, NBSP before `»`), never outside; no space between the closing guillemet and a following comma/period (rule confirmed by both [qodop](https://qodop.com/fiches-pratiques/espaces-insecables) and Écrire pour le web):
+Space **inside** the quotes (NBSP after `«`, NBSP before `»`); do not insert an extra space between a closing guillemet and an attached comma/period. Spaces *outside* the guillemets simply follow normal sentence spacing (whatever the surrounding words require). The rule is about the *inside* NBSPs and about not adding a gap before a following punctuation mark — not about forbidding any space ever outside them (rule confirmed by both [qodop](https://qodop.com/fiches-pratiques/espaces-insecables) and Écrire pour le web):
 
 ```html
 <p>«&nbsp;Venez nombreux&nbsp;», écrit-on sur le faire-part.</p>
@@ -290,7 +290,7 @@ For a page mostly read on phones, `hyphens: auto` on body text in narrow columns
 .story-stats    { font-variant-numeric: oldstyle-nums proportional-nums; } /* quiet inline numbers */
 ```
 
-(Feature support verified per font in §2: `tnum` is absent from Playfair Display and Fraunces — on those, tabular times are impossible without alternate fonts.)
+(Feature support verified per font in §2: `tnum` is absent from Playfair Display, Fraunces and Great Vibes — on those, tabular times are impossible without alternate fonts.)
 
 ### 3.11 The decorative ampersand
 
@@ -302,10 +302,13 @@ For a page mostly read on phones, `hyphens: auto` on body text in narrow columns
   src: url(/fonts/ebgaramond-italic-subset.woff2) format("woff2");
   unicode-range: U+26;
 }
-.names { font-family: "Playfair Display", "Ampersand", serif; }
+/* The unicode-range face MUST come first in the stack: per-character matching
+   uses the first family that covers the glyph, and Playfair Display also
+   contains U+0026 — listed second it would win and the Ampersand face never renders. */
+.names { font-family: "Ampersand", "Playfair Display", serif; }
 ```
 
-EB Garamond's italic or Playfair's italic ampersand, tinted with the warm orange, is a low-cost "memorable" detail. All tested fonts contain U+0026 (verified).
+EB Garamond's italic or Playfair's italic ampersand, tinted with the warm orange, is a low-cost "memorable" detail. All tested fonts contain U+0026 (verified). Order matters: the `unicode-range` face must be listed *first*, or an earlier family that already has `&` will render it instead. A more robust alternative (immune to stack order) is to wrap the ampersand in its own element — `<span class="amp">&</span>` with `.amp { font-family: "Ampersand"; }`.
 
 ### 3.12 Search-and-replace checklist for the copywriter
 
@@ -318,11 +321,13 @@ Apply in order to the final French copy (Word, Google Docs or a text editor with
 | 3 | `[word] ;` / `[word] ?` / `[word] !` / `[word] :` | `[word]&nbsp;;` etc. | NBSP before `; ? ! :` |
 | 4 | `« ` and ` »` | `«&nbsp;` and `&nbsp;»` | NBSP inside guillemets |
 | 5 | `17 juillet`, `14 h 30`, `5 km`, `85 €`, `10 %`, `20 °C` | same with `&nbsp;` | glue figure to what follows |
-| 6 | `3.5` / `1 250,00` | `3,5` / `1 250` | decimal comma; NBSP thousands; never in `2027` or `41270` |
+| 6 | `3.5` / `1,250` | `3,5` / `1 250` | decimal comma; NBSP thousands. Keep the value: `1 250,00` stays `1 250,00` — never strip `,00` as "cleanup". Never add separators in `2027` or `41270` |
 | 7 | `14h30`, `14H30` | `14&nbsp;h&nbsp;30` | hour format |
 | 8 | `...` | `…` | single ellipsis character |
 | 9 | ` - ` (incise dash) | ` – ` | spaced en dash |
 | 10 | double spaces | single space | never two spaces in a row (qodop) |
+
+Exempt code, URLs, e-mail addresses and non-French quoted text from rules 1–2 (apostrophe/quotes): straight quotes are correct there, and the choice of curly vs straight in an English quotation is editorial, not an error.
 
 Editor shortcuts: NBSP on Mac = `Option + Espace`; in Word/Windows = `Ctrl + Maj + Espace`; in HTML always type the entity (`&nbsp;`) so it is visible in the source ([qodop](https://qodop.com/fiches-pratiques/espaces-insecables), [Écrire pour le web](https://www.ecrirepourleweb.com/signes-de-ponctuation-et-espaces-qui-les-entourent-sur-web/)).
 
@@ -379,6 +384,29 @@ Rationale: French text with guillemets, apostrophes and accented capitals needs 
 
 ## 5. Self-hosting the fonts (S3, no third-party requests)
 
+### 5.0 Licence compliance — the one rule that matters (OFL 1.1)
+
+All fonts in this report are SIL Open Font License 1.1. The OFL permits use, study, modification, embedding and redistribution freely, but two conditions bind this **public** page (serving self-hosted fonts to visitors is redistribution):
+
+1. **Every copy must carry the notice (Condition 2).** "Original or Modified Versions of the Font Software may be bundled, redistributed and/or sold with any software, provided that each copy contains the above copyright notice and this license." Concretely: ship each font's `OFL.txt` (whose first line is the copyright/RFN line) alongside the font files you upload to S3.
+2. **A Modified Version may not use the Reserved Font Name (Condition 3).** The OFL's definition of *Modified Version* includes "changing formats" — so subsetting a TTF and converting it to WOFF2 *is* a modification. For a font with a Reserved Font Name, that modified file may not use the RFN as its primary name.
+
+**Recommended recipe for this project (Bodoni Moda + Archivo):** neither font declares a Reserved Font Name (copyright lines: "Copyright 2020 The Bodoni Moda Project Authors", "Copyright 2020 The Archivo Project Authors" — no RFN). So you may subset and convert them to WOFF2 freely, keeping the family name, and your only obligation is to ship the `OFL.txt`. **Shipping unmodified files is also compliant** (an unmodified file is the "Original Version", so the RFN rule does not apply and only the notice is required) — but unmodified TTFs are 2–4× larger than WOFF2, so the compliant *and* fast choice is: subset + convert to WOFF2, and ship `OFL.txt`.
+
+**What files to ship:** for each font you use, download its `OFL.txt` from its `google/fonts` folder and place it next to the WOFF2 files in your S3 bucket. One combined file is acceptable if it preserves each font's copyright line. Two layouts both work:
+
+```
+/fonts/OFL.txt                     ← one file, concatenated notices
+/fonts/BodoniModa-subset.woff2
+/fonts/BodoniModa-Italic-subset.woff2
+/fonts/Archivo-subset.woff2
+/fonts/Archivo-Italic-subset.woff2
+```
+
+or per-family folders (`/fonts/bodonimoda/OFL.txt`, `/fonts/archivo/OFL.txt`).
+
+**Why the other pairings need extra care:** three fonts in this report *do* declare a Reserved Font Name — Playfair Display ("Playfair Display"), Parisienne ("Parisienne"), Petit Formal Script ("Petit Formal Script"). If you subset/convert one of those for public delivery, the modified file must not use the RFN as its primary name: either ship the unmodified originals (keeping the name, plus the `OFL.txt`), or rename the modified file's internal name table before distributing. Bodoni Moda + Archivo was chosen first partly to sidestep this entirely.
+
 ### 5.1 Formats
 
 Serve **WOFF2 only**. WOFF2 is supported by all current browsers ([caniuse.com/woff2](https://caniuse.com/woff2)); a `woff` fallback is only needed for IE11-era browsers, which this page can ignore (the "no WOFF fallback" decision for this audience is a judgement call — **browser share for wedding guests is UNVERIFIED**). Do not serve TTF/OTF to browsers: 2–4× larger.
@@ -390,23 +418,23 @@ Set the S3 object's `Content-Type: font/woff2` (and `Cache-Control: public, max-
 Use [fontTools' `subset` tool (`pyftsubset`)](https://fonttools.readthedocs.io/en/latest/subset) to cut the google/fonts TTFs down to what the page actually needs, and emit WOFF2 in one step (`pip install fonttools brotli`):
 
 ```bash
-pyftsubset Fraunces\[SOFT,WONK,opsz,wght\].ttf \
+pyftsubset BodoniModa\[opsz,wght\].ttf \
   --unicodes="U+0020-007E,U+00A0,U+00AB,U+00BB,U+00B0,U+00C0-U+00FF,U+0152,U+0153,U+0178,\
 U+2013,U+2014,U+2018,U+2019,U+201C,U+201D,U+2026,U+20AC,U+2212" \
   --layout-features="kern,liga,calt,case,locl,onum,lnum,tnum,pnum,ss01,dlig" \
   --flavor=woff2 \
-  --output-file=fraunces-display.woff2
+  --output-file=BodoniModa-subset.woff2
 ```
 
 Notes verified from the binaries:
 
 * The unicode list above covers ASCII, NBSP, « », °, Latin-1 supplement (all French accents), Œ œ Ÿ, dashes, curly quotes, ellipsis, €, −. Add `U+202F` only if you adopt the micro-subset trick below.
-* `--layout-features` must explicitly keep `onum,lnum,tnum,pnum` if you use `font-variant-numeric` — otherwise the subsets lose the figure alternates (they exist in Karla, Bodoni Moda, EB Garamond, Archivo, Alegreya Sans, Work Sans — verified; Fraunces has none to keep).
+* `--layout-features` must explicitly keep `onum,lnum,tnum,pnum` if you use `font-variant-numeric` — otherwise the subsets lose the figure alternates (they exist in Bodoni Moda, Archivo, Karla, EB Garamond, Alegreya Sans, Work Sans — verified; Fraunces and Great Vibes have no `tnum`/`pnum` to keep).
 * Keep `--layout-features` for `liga,kern,calt,case,locl` minimum. `ss01` matters for Fraunces.
-* Subsetting a variable font keeps the `fvar` axes unless you instance them; you may instance the display cut (`--instance-...` family of options in the same tool) to cut size further.
-* Expected sizes: a French subset of a variable display serif is typically 30–60 KB WOFF2 per style (Google's own latin subsets measured in this research: Playfair 21.8 KB, EB Garamond 23.8 KB, Fraunces 18.0 KB, Karla 13.1 KB — so budget ≈ 100–150 KB total for two families × two styles).
+* Subsetting a variable font keeps its `fvar` axes. To pin a single weight/optical size before subsetting, use the separate instancer tool — `pyftsubset` has **no** `--instance-*` options. Example: `fonttools varLib.instancer BodoniModa\[opsz,wght\].ttf wght=400 opsz=72` (the `varLib.instancer` module is in the same fontTools install), then run `pyftsubset` on the instanced file.
+* Expected sizes — **UNVERIFIED as a budget**: measure your own output with `pyftsubset`. For reference, Google's own current variable-font latin subsets (re-measured 2026-12-16) are Playfair Display 38.4 KB, EB Garamond 44.3 KB, Fraunces 121 KB, Karla 32.1 KB, Great Vibes 42.8 KB; these are version-dependent and not a size promise. A self-made French-only subset of Bodoni Moda or Archivo will usually be smaller, but do not size the page around an assumed total.
 
-OFL note: subsetting creates a *modified* font. For files you keep private on your own bucket this is standard practice; if you ever redistribute the subset files publicly, the Reserved Font Name rules apply (see `OFL.txt` per family and [openfontlicense.org](https://openfontlicense.org/)).
+OFL note (see §5.0): subsetting creates a *Modified Version*. For this page's RFN-free pairing (Bodoni Moda + Archivo) that is fine — keep the family name and ship the `OFL.txt`. If you ever subset a font with a Reserved Font Name (Playfair Display, Parisienne, Petit Formal Script) for public delivery, the modified file must not use the RFN as its primary name.
 
 ### 5.3 One file or several? (`unicode-range`)
 
@@ -420,40 +448,70 @@ Two strategies:
 `font-display: swap` gives "an extremely small block period and an infinite swap period" — text renders immediately in the fallback and upgrades when the font arrives ([MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face/font-display)). This is the right trade for a page that must be readable instantly on mobile networks.
 
 ```css
+/* Bodoni Moda — display serif (variable opsz 6–96, wght 400–900) */
 @font-face {
-  font-family: "Fraunces";
-  src: url(/fonts/fraunces-display.woff2) format("woff2");
-  font-weight: 100 900;          /* variable range */
+  font-family: "Bodoni Moda";
+  src: url(/fonts/BodoniModa-subset.woff2) format("woff2");
+  font-weight: 400 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Fraunces";
-  src: url(/fonts/fraunces-italic.woff2) format("woff2");
+  font-family: "Bodoni Moda";
+  src: url(/fonts/BodoniModa-Italic-subset.woff2) format("woff2");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Archivo — body grotesque (variable wdth 62–125, wght 100–900) */
+@font-face {
+  font-family: "Archivo";
+  src: url(/fonts/Archivo-subset.woff2) format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url(/fonts/Archivo-Italic-subset.woff2) format("woff2");
   font-weight: 100 900;
   font-style: italic;
   font-display: swap;
 }
-@font-face {
-  font-family: "Karla";
-  src: url(/fonts/karla.woff2) format("woff2");
-  font-weight: 200 800;
-  font-display: swap;
-}
 ```
 
-For variable fonts the `font-weight` descriptor declares the covered range; then `font-weight: 700` in usage CSS resolves via the `wght` axis — no separate bold file.
+For variable fonts the `font-weight` descriptor declares the covered range; then `font-weight: 700` in usage CSS resolves via the `wght` axis — no separate bold file. Bodoni Moda's range is `400 900` (it has no cut below 400); Archivo's is `100 900`.
+
+Optical sizing and synthesis for this pairing:
+
+```css
+body { font-family: "Archivo", "Arial-fallback", "Roboto-fallback", sans-serif; }
+h1, h2, .hero { font-family: "Bodoni Moda", "TimesNewRoman-fallback", "Georgia-fallback", serif; }
+
+/* Optical sizing: leave font-optical-sizing: auto (the default) and the browser
+   drives the opsz axis from font-size. Do NOT also set "opsz" manually in
+   font-variation-settings — any font-variation-settings value disables automatic
+   optical sizing for that element. If you want one fixed display cut, set it once
+   on the hero (font-variation-settings: "opsz" 72) and accept it stays fixed. */
+
+body, h1, h2, h3, .hero {
+  font-synthesis: none;   /* no faux-bold/italic/small-caps: Bodoni's real italic and
+                             real smcp exist, and its wght starts at 400, so a stray
+                             font-weight:300 would otherwise synthesize a fake light */
+}
+```
 
 ### 5.5 Preloading
 
 Preload only the **one or two fonts needed for first paint** (the hero display face and the body face), and always with `crossorigin` — fonts are fetched in anonymous CORS mode even when same-origin, and a preload without `crossorigin` is a duplicate fetch ([web.dev — Preload critical assets](https://web.dev/articles/preload-critical-assets), [web.dev — Optimize web fonts](https://web.dev/learn/performance/optimize-web-fonts), which shows exactly `<link rel="preload" as="font" href="..." crossorigin>` for self-hosted fonts).
 
 ```html
-<link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-display.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/karla.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/BodoniModa-subset.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/Archivo-subset.woff2" crossorigin>
 ```
 
-Do not preload the script face (Great Vibes) — it decorates the hero names and can arrive a beat later; preloading everything on mobile wastes bandwidth.
+These are the hero display face and the body face of the recommended pairing (Bodoni Moda + Archivo). Preload only upright faces: the italic files are not needed for first paint. If a script face is ever added for the names, do not preload it — it decorates and can arrive a beat later; preloading everything on mobile wastes bandwidth.
 
 ### 5.6 `size-adjust` fallback to kill layout shift
 
@@ -466,23 +524,48 @@ descent-override = descent / (UPM × size-adjust)
 line-gap-override= lineGap / (UPM × size-adjust)
 ```
 
-Recipe:
+Recipe for the recommended pairing. One `@font-face` per local fallback is required: a single face cannot declare two `local()` sources with one `size-adjust`, because Arial and Roboto have different widths ([Chrome for Developers — Improved font fallbacks](https://developer.chrome.com/blog/font-fallbacks)). The values below were computed from the actual font metrics (`fontaine` with `@capsizecss/metrics`, 2026-12-16): Arial and Roboto for the Archivo body face, Times New Roman and Georgia for the Bodoni Moda display face.
 
 ```css
+/* Body sans: Archivo */
 @font-face {
-  font-family: "Karla-fallback";
-  src: local("Arial"), local("Roboto");     /* Arial on desktop, Roboto on Android */
-  size-adjust: 97.4%;                        /* example value — compute yours */
-  ascent-override: 92%;
-  descent-override: 24%;
+  font-family: "Arial-fallback";
+  src: local("Arial"), local("Arial Regular"), local("ArialMT");
+  size-adjust: 98.6988%;
+  ascent-override: 88.9575%;
+  descent-override: 21.2769%;
   line-gap-override: 0%;
 }
-body {
-  font-family: "Karla", "Karla-fallback", sans-serif;
+@font-face {
+  font-family: "Roboto-fallback";
+  src: local("Roboto"), local("Roboto Regular");
+  size-adjust: 98.9155%;
+  ascent-override: 88.7627%;
+  descent-override: 21.2302%;
+  line-gap-override: 0%;
 }
+/* Display serif: Bodoni Moda */
+@font-face {
+  font-family: "TimesNewRoman-fallback";
+  src: local("Times New Roman"), local("TimesNewRomanPSMT");
+  size-adjust: 114.2154%;
+  ascent-override: 98.4981%;
+  descent-override: 35.0216%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Georgia-fallback";
+  src: local("Georgia"), local("Georgia Regular");
+  size-adjust: 104.0824%;
+  ascent-override: 108.0875%;
+  descent-override: 38.4311%;
+  line-gap-override: 0%;
+}
+body   { font-family: "Archivo", "Arial-fallback", "Roboto-fallback", sans-serif; }
+.hero  { font-family: "Bodoni Moda", "TimesNewRoman-fallback", "Georgia-fallback", serif; }
 ```
 
-Ready-made values for every Google font (so you do not have to measure `avgCharacterWidth` yourself) are published in [khempenius/font-fallbacks-dataset](https://github.com/khempenius/font-fallbacks-dataset); the [Fontaine](https://github.com/unjs/fontaine) library generates the same overrides automatically (both cited by the Chrome blog). Practical caveats from the same source: `Arial` is absent on Android (use `local("Roboto")` as second `src`), and metric overrides can differ between macOS and Windows for ~10% of fonts — the dataset records which.
+Recompute these values if the pairing changes: `size-adjust = xWidthAvg(webfont) / xWidthAvg(fallback)`, then the ascent, descent and line-gap overrides from the formulas above. The [khempenius/font-fallbacks-dataset](https://github.com/khempenius/font-fallbacks-dataset) publishes ready-made values for every Google font, and the [Fontaine](https://github.com/unjs/fontaine) library generates the same overrides automatically (both cited by the Chrome blog). Practical caveats from the same source: `Arial` is absent on Android (hence `Roboto-fallback` second in the stack), and metric overrides can differ between macOS and Windows for ~10% of fonts — the dataset records which.
 
 ### 5.7 The U+202F micro-subset trick (optional)
 
@@ -495,7 +578,7 @@ If the couple's copy insists on true U+202F narrow spaces despite §2, make the 
   unicode-range: U+202F;
   font-display: block;
 }
-body { font-family: "Fraunces", "Karla", "NNBSP", serif, sans-serif; }
+body { font-family: "Bodoni Moda", "Archivo", "NNBSP", serif, sans-serif; }
 ```
 
 ---
@@ -555,3 +638,31 @@ Type scale: 20. [Utopia — Fluid type scale calculator](https://utopia.fyi/type
 Self-hosting and web fonts: 23. [MDN — `@font-face` `unicode-range`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face/unicode-range) (also the decorative-ampersand example) · 24. [MDN — `@font-face` `font-display`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face/font-display) · 25. [MDN — `@font-face` `size-adjust`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face/size-adjust) · 26. [web.dev — CSS `size-adjust`](https://web.dev/articles/css-size-adjust) · 27. [Chrome for Developers — Improved font fallbacks](https://developer.chrome.com/blog/font-fallbacks) (metric-override formulas) · 28. [khempenius/font-fallbacks-dataset](https://github.com/khempenius/font-fallbacks-dataset) · 29. [unjs/fontaine](https://github.com/unjs/fontaine) · 30. [web.dev — Preload critical assets](https://web.dev/articles/preload-critical-assets) · 31. [web.dev — Optimize web fonts (`crossorigin` on preload)](https://web.dev/learn/performance/optimize-web-fonts) · 32. [fontTools `subset` (`pyftsubset`) documentation](https://fonttools.readthedocs.io/en/latest/subset) · 33. [caniuse — WOFF2](https://caniuse.com/woff2)
 
 Examples: 34. [Awwwards — Zane & Zoe](https://www.awwwards.com/sites/zane-zoe) · 35. [Awwwards — Wedding invitation](https://www.awwwards.com/sites/wedding-invitation) · 36. [Awwwards — Colin & Dewi's Wedding](https://www.awwwards.com/sites/colin-dewi-s-wedding) · 37. [Awwwards — Fantastic Wedding Websites (roundup)](https://awwwards.com/fantastic-wedding-websites.html) · 38. [Fonts In Use — wedding invitations tag](https://fontsinuse.com/tags/357/wedding-invitations) · 39. [Fonts In Use — Marianne & Johan wedding invitation](https://fontsinuse.com/uses/4963/marianne-johan-wedding-invitation) · 40. [Fonts In Use — Martha & Gabriel wedding invitation](https://fontsinuse.com/uses/51246/martha-and-gabriel-wedding-invitation)
+
+---
+
+## Corrections after review (2026-12-16)
+
+Reviewed by two independent models (GPT-6 Luna: BLOCK; Qwen 3.8 Flash: FIX). Both re-downloaded the font files and re-parsed them with fontTools; both confirmed the headline U+202F finding.
+
+**Applied:**
+
+1. Licence guidance rewritten in the Pairing section and in new §5.0: OFL Condition 2 (ship the `OFL.txt` notice) and Condition 3 (a Modified Version may not use a Reserved Font Name). Subsetting and format conversion count as modification, and serving fonts publicly is redistribution.
+2. Reserved Font Names identified: Playfair Display, Parisienne, Petit Formal Script. The recommended pairing, Bodoni Moda + Archivo, declares none, so it can be subset without renaming; the recommendation notes this was deliberate.
+3. §3.11 ampersand: the `unicode-range` face now comes first in the font stack, with the reason explained, plus a stack-order-immune `<span class="amp">` alternative.
+4. §5.6 fallback recipe rebuilt: one `@font-face` per local fallback (Arial, Roboto, Times New Roman, Georgia), each with its own `size-adjust` and metric overrides computed from the actual font metrics with `fontaine` and `@capsizecss/metrics`; a serif fallback was added for the display face.
+5. §5.4 and §5.5 aligned with the recommended pairing: `@font-face` rules, usage stacks, `font-optical-sizing` warning, `font-synthesis: none`, and preload markup for Bodoni Moda and Archivo instead of Fraunces and Karla.
+6. Great Vibes figures row corrected: `onum` and `lnum` only, no `tnum`/`pnum` (verified in its GSUB).
+7. Subsetting tool corrected: `pyftsubset` has no `--instance-*` options; use `fonttools varLib.instancer` first.
+8. File and glyph counts corrected: Alegreya Sans has 14 static files; Parisienne has 372 glyphs; Petit Formal Script 432.
+9. Italic raw download URLs added for Fraunces, Bodoni Moda and Archivo; Great Vibes figures row and Fraunces GSUB feature list corrected (`rvrn` noted).
+10. Google-served WOFF2 sizes re-measured (Playfair Display 38.4 KB, EB Garamond 44.3 KB, Fraunces 121 KB, Karla 32.1 KB, Great Vibes 42.8 KB) and explicitly marked UNVERIFIED as a size budget.
+
+**Not applied (with reason):**
+
+1. The exact Imprimerie nationale rule for the colon: the 2002 book itself was not available, so the disagreement between sources is documented and marked UNVERIFIED rather than resolved.
+2. The Académie française's current recommendation for the hour format: not verified, marked UNVERIFIED.
+3. Visual quality of accents, Œ drawing and kerning: requires a human or visual model judgement, marked UNVERIFIED per font.
+4. Which system font supplies U+202F on each platform: platform-dependent and not documented reliably; the page avoids U+202F instead.
+
+The subset size expectations remain UNVERIFIED: the current font versions produce different sizes, so the budget must be measured with `pyftsubset` on the final files.
