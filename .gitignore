@@ -1,5 +1,6 @@
 # Local tooling
 node_modules/
+.env
 
 # Generated screenshots and audits
 /tmp/
