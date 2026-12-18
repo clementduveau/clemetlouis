@@ -57,21 +57,18 @@ tools/qa/subset-fonts.sh
 
 The page currently passes axe-core with zero violations at the three widths and the French checker with zero errors.
 
-## Deploy to S3
+## Deploy (Scaleway Object Storage)
 
-The recommended setup in 2026 is a **private bucket behind CloudFront** (the old public "static website hosting" endpoint still works but is no longer the recommended path). Details and sources: `research/03-technical-playbook.md` §5.
+The site is live on Scaleway Object Storage, bucket `clemetlouis.fr`, region `fr-par`, and served on the domain `clemetlouis.fr`.
 
-1. Create the bucket (e.g. `clementine-louis-talcy`), keep Block Public Access **on**.
-2. Create a CloudFront distribution with an **Origin Access Control** pointing at the bucket.
-3. Upload the site (index.html, css/, js/, assets/, favicon.svg) to the bucket root, keeping the folder structure.
-4. Set `index.html` as the default root object.
-5. Content types: `text/html`, `text/css`, `text/javascript`, `image/svg+xml`, `font/woff2`.
-6. Cache: short cache for `index.html`, long cache for fonts and assets.
-7. Optional custom domain + HTTPS certificate via ACM (us-east-1 for CloudFront).
+- **Redeploy:** `tools/deploy.sh` (reads `.env`, stages only the served files, syncs them with the AWS CLI against the Scaleway S3 endpoint).
+- **Website endpoint:** `http://clemetlouis.fr.s3-website.fr-par.scw.cloud/`
+- **Domain:** the DNS zone `clemetlouis.fr` (Scaleway Domains & DNS) has an `ALIAS` record at the apex and a `CNAME` for `www`, both pointing to the bucket website endpoint. The `www.clemetlouis.fr` bucket holds a one-line redirect to the apex, because Scaleway does not support `RedirectAllRequestsTo`.
+- **Public access:** each bucket has a policy allowing `s3:GetObject` to everyone (`scw object bucket-policy`). Bucket website configuration: `index.html` as index, `error.html` as error document.
+- **HTTPS:** not available on a bucket website endpoint for a custom domain (the endpoint certificate only covers `*.s3-website.fr-par.scw.cloud`). HTTPS on `clemetlouis.fr` requires a Scaleway Edge Services pipeline, which is a paid subscription (or another CDN/proxy).
+- **Credentials:** in `.env` (gitignored): `SCW_ACCESS_KEY`, `SCW_SECRET_KEY`, `SCW_DEFAULT_ORGANIZATION_ID`, `SCW_DEFAULT_PROJECT_ID`.
 
-Approximate cost for a very low-traffic page: a few cents a month on S3, CloudFront free tier, plus the domain name.
-
-Do not create an Event structured data block and keep the `noindex` meta tag: the page must not appear in search engines.
+Do not add Event structured data and keep the `noindex` meta tag: the page must not appear in search engines.
 
 ## Licences
 
