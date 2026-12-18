@@ -64,7 +64,6 @@ The site is hosted on **GitHub Pages**, at `https://clemetlouis.fr` (custom doma
 - **How it deploys:** the workflow `.github/workflows/pages.yml` runs on every push to `main`. It stages only the served files (no `.env`, no sources, no font masters) and publishes them to Pages. Re-deploy with a push, or run `gh workflow run pages.yml`.
 - **DNS (zone `clemetlouis.fr` at Scaleway Domains & DNS):** four `A` records at the apex point to GitHub Pages (`185.199.108.153`, `.109.153`, `.110.153`, `.111.153`), and `www` is a `CNAME` to `clementduveau.github.io`. `www.clemetlouis.fr` redirects to `clemetlouis.fr` (GitHub handles the redirect).
 - **HTTPS:** GitHub issues a Let's Encrypt certificate for the custom domain, then "Enforce HTTPS" can be enabled in the repo's Pages settings. Until then the domain is served over HTTP.
-- **Previous deployment:** the same files are also in Scaleway Object Storage, bucket `clemetlouis.fr` (`http://clemetlouis.fr.s3-website.fr-par.scw.cloud/`), redeployable with `tools/deploy.sh` (reads `.env`). The domain no longer points there.
 
 Do not add Event structured data and keep the `noindex` meta tag: the page must not appear in search engines.
 
