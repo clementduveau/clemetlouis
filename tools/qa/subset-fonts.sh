@@ -9,9 +9,12 @@ charset="$root/assets/fonts/french-charset.txt"
 out="$root/assets/fonts/woff2"
 mkdir -p "$out"
 
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
 subset() {
   local src="$1" name="$2"
-  pyftsubset "$root/assets/fonts/ttf/$src" \
+  pyftsubset "$src" \
     --text-file="$charset" \
     --flavor=woff2 \
     --layout-features='*' \
@@ -21,19 +24,22 @@ subset() {
     --output-file="$out/$name.woff2"
 }
 
-# EB Garamond: display + body (upright and italic)
-subset 'EBGaramond[wght].ttf' ebgaramond
-subset 'EBGaramond-Italic[wght].ttf' ebgaramond-italic
-# Work Sans: labels, nav, buttons
-subset 'WorkSans[wght].ttf' worksans
-# Bodoni Moda: ampersand face only (unicode-range U+26), so subset to that single glyph
-pyftsubset "$root/assets/fonts/ttf/BodoniModa[opsz,wght].ttf" \
-  --unicodes=U+0026 \
-  --flavor=woff2 \
-  --layout-features='*' \
-  --no-hinting \
-  --desubroutinize \
-  --name-IDs='*' \
-  --output-file="$out/bodonimoda-amp.woff2"
+# Pin fixed axes before subsetting (Fraunces SOFT=50/WONK=1, Archivo wdth=100):
+# the shipped files keep only opsz+wght (Fraunces) / wght (Archivo), which
+# roughly halves their size. CSS never sets SOFT/WONK/wdth any more.
+subset_pinned() {
+  local src="$1" name="$2"; shift 2
+  python3 -m fontTools.varLib.instancer "$root/assets/fonts/ttf/$src" "$@" \
+    -o "$tmp/$name.ttf" >/dev/null 2>&1
+  subset "$tmp/$name.ttf" "$name"
+}
+
+# Fraunces: titles + body (upright and italic)
+subset_pinned 'Fraunces[SOFT,WONK,opsz,wght].ttf' fraunces SOFT=50 WONK=1
+subset_pinned 'Fraunces-Italic[SOFT,WONK,opsz,wght].ttf' fraunces-italic SOFT=50 WONK=1
+# Great Vibes: script for the names and a few words only
+subset "$root/assets/fonts/ttf/GreatVibes-Regular.ttf" greatvibes
+# Archivo: labels, nav, buttons
+subset_pinned 'Archivo[wdth,wght].ttf' archivo wdth=100
 
 ls -l "$out"
