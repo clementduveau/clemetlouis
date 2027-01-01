@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Hero — alternatives B « L'été en Beauce »</title>
+<style>
+  @font-face { font-family: "Fraunces"; src: url("../../assets/fonts/ttf/Fraunces[SOFT,WONK,opsz,wght].ttf"); font-weight: 100 900; }
+  @font-face { font-family: "Fraunces"; src: url("../../assets/fonts/ttf/Fraunces-Italic[SOFT,WONK,opsz,wght].ttf"); font-weight: 100 900; font-style: italic; }
+  @font-face { font-family: "Great Vibes"; src: url("../../assets/fonts/ttf/GreatVibes-Regular.ttf"); }
+  @font-face { font-family: "Archivo"; src: url("../../assets/fonts/ttf/Archivo[wdth,wght].ttf"); font-weight: 100 900; }
+
+  :root {
+    --cream: #FDF1E3; --sun: #F6DFC5; --card: #FFF9EF; --ink: #3A3326;
+    --orange: #D9724A; --orange-light: #E9865C; --orange-dark: #C96640;
+    --terra: #A64824; --sage: #8A9B7D; --sage-deep: #5F7054;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--cream); color: var(--ink);
+    font-family: "Fraunces", Georgia, serif; font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+  .label-bar {
+    height: 46px; display: flex; align-items: center; padding: 0 72px;
+    background: var(--ink); color: var(--cream);
+    font-family: "Archivo", sans-serif; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase;
+  }
+  .label-bar b { color: var(--orange-light); font-weight: 600; margin-right: 14px; }
+  .variant { height: 900px; padding: 34px 72px 48px; display: flex; flex-direction: column; }
+  .nav { display: flex; align-items: center; justify-content: space-between; }
+  .mono {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border: 1px solid var(--ink); border-radius: 50%;
+    font-size: 15px;
+  }
+  .mono span { font-family: "Fraunces", serif; font-style: normal; color: var(--terra); padding: 0 1px; }
+  .links { display: flex; gap: 26px; font-family: "Archivo", sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+  .links span:last-child { color: var(--terra); font-weight: 600; }
+  .kicker { font-family: "Archivo", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--terra); }
+  .meta { font-family: "Archivo", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; }
+  .amp { font-family: "Fraunces", serif; font-style: normal; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: "Archivo", sans-serif; font-size: 14px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
+    background: var(--terra); color: var(--cream);
+    padding: 16px 30px; border-radius: 999px;
+  }
+  .pill.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+
+  /* ---------- Variante 1 : bandeau fidèle, aligné gauche ---------- */
+  .v1 { background-image:
+    radial-gradient(ellipse 70% 40% at 110% -5%, rgba(217,114,74,0.20), transparent 60%),
+    radial-gradient(ellipse 55% 35% at -10% 105%, rgba(138,155,125,0.16), transparent 60%);
+  }
+  .v1 .band {
+    position: relative; overflow: hidden; margin-top: auto;
+    border-radius: 260px 260px 20px 20px;
+    background: linear-gradient(160deg, var(--orange-light), var(--orange) 60%, var(--orange-dark));
+    padding: 58px 62px 34px;
+  }
+  .v1 .sun { position: absolute; right: -80px; top: -80px; width: 280px; height: 280px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(253,241,227,0.65), rgba(253,241,227,0)); }
+  .v1 .script { position: relative; font-family: "Great Vibes", cursive; font-size: 124px; line-height: 1; white-space: nowrap; }
+  .v1 .script .amp { font-size: 52px; padding: 0 12px; vertical-align: 26px; }
+  .v1 .under { position: relative; display: flex; justify-content: space-between; margin-top: 26px;
+    border-top: 1px solid rgba(58,51,38,0.35); padding-top: 16px; }
+  .v1 .row { display: flex; align-items: center; justify-content: space-between; gap: 40px; margin-top: 30px; margin-bottom: auto; }
+  .v1 .sentence { font-size: 25px; line-height: 1.45; max-width: 34ch; margin: 0; }
+
+  /* ---------- Variante 2 : arche photo ---------- */
+  .v2 { background-image:
+    radial-gradient(ellipse 60% 45% at 100% 0%, rgba(217,114,74,0.16), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 0% 110%, rgba(246,223,197,0.9), transparent 65%);
+  }
+  .v2 .grid { flex: 1; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 80px; align-items: center; }
+  .v2 .names { font-family: "Great Vibes", cursive; font-size: 108px; line-height: 1.12; margin: 22px 0 30px; }
+  .v2 .names .name { display: block; }
+  .v2 .names .amp { color: var(--terra); font-size: 46px; padding: 0 10px; vertical-align: 30px; }
+  .v2 .metas { display: grid; gap: 10px; border-top: 1px solid rgba(58,51,38,0.35); padding-top: 18px; max-width: 520px; }
+  .v2 .sentence { font-size: 23px; line-height: 1.5; max-width: 36ch; margin: 26px 0 34px; }
+  .v2 .actions { display: flex; gap: 16px; align-items: center; }
+  .v2 .arch-wrap { position: relative; justify-self: center; width: 440px; height: 650px; }
+  .v2 .arch-back { position: absolute; inset: 0; transform: translate(20px, 20px);
+    border-radius: 220px 220px 20px 20px; background: linear-gradient(180deg, var(--orange), var(--orange-dark)); }
+  .v2 .arch-photo { position: absolute; inset: 0; overflow: hidden; border-radius: 220px 220px 20px 20px; border: 1px solid rgba(58,51,38,0.15); }
+  .v2 .arch-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .v2 .sun-dot { position: absolute; left: -26px; bottom: 150px; width: 52px; height: 52px; border-radius: 50%;
+    background: var(--sage); opacity: 0.9; border: 6px solid var(--cream); }
+
+  /* ---------- Variante 3 : carte-lettre ---------- */
+  .v3 { background:
+    radial-gradient(ellipse 55% 40% at 105% -5%, rgba(217,114,74,0.22), transparent 60%),
+    radial-gradient(ellipse 60% 45% at -5% 108%, rgba(138,155,125,0.24), transparent 60%),
+    linear-gradient(180deg, var(--cream), var(--sun));
+    align-items: center;
+  }
+  .v3 .card {
+    position: relative; margin-top: 58px; width: 880px; text-align: center;
+    background: var(--card); border: 1px solid rgba(58,51,38,0.14); border-radius: 24px;
+    padding: 64px 72px 54px;
+    box-shadow: 0 30px 70px rgba(166, 72, 36, 0.16);
+  }
+  .v3 .half-sun { position: absolute; left: 50%; top: -1px; transform: translate(-50%, -50%);
+    width: 150px; height: 75px; border-radius: 150px 150px 0 0;
+    background: linear-gradient(180deg, var(--orange-light), var(--orange)); }
+  .v3 .names { font-family: "Great Vibes", cursive; font-size: 102px; line-height: 1.12; }
+  .v3 .names .name { display: block; }
+  .v3 .names .amp { color: var(--terra); font-size: 44px; padding: 0 10px; vertical-align: 28px; }
+  .v3 .rule { width: 72px; height: 1px; background: var(--sage); margin: 30px auto 22px; }
+  .v3 .date-line { font-family: "Fraunces", serif; font-weight: 340; font-size: 26px; letter-spacing: 0.14em; margin-top: 14px; }
+  .v3 .under-card { margin-top: 36px; text-align: center; }
+  .v3 .sentence { font-size: 22px; font-style: italic; margin: 0 0 18px; }
+  .v3 .hint { font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: var(--sage-deep); }
+</style>
+</head>
+<body>
+
+<!-- Variante 1 -->
+<div class="label-bar"><b>Variante 1</b> Bandeau orange fidèle au moodboard — script aligné gauche, sur une ligne</div>
+<section class="variant v1">
+  <div class="nav">
+    <span class="mono">C<span>&amp;</span>L</span>
+    <div class="links"><span>Notre histoire</span><span>Le jour J</span><span>Lieu et accès</span><span>Infos pratiques</span><span>FAQ</span><span>RSVP</span></div>
+  </div>
+  <div class="band">
+    <div class="sun"></div>
+    <div class="script">Clémentine<span class="amp">&amp;</span>Louis</div>
+    <div class="under meta">
+      <span>Samedi 17 juillet 2027</span>
+      <span>Mairie de Talcy · 41370</span>
+      <span>15 h</span>
+    </div>
+  </div>
+  <div class="row">
+    <p class="sentence">Nous nous marions, et nous serions très heureux de vous y voir.</p>
+    <a class="pill" href="#">Répondre →</a>
+  </div>
+</section>
+
+<!-- Variante 2 -->
+<div class="label-bar"><b>Variante 2 — retenue</b> Arche photo Talcy — script sur crème, esperluette terracotta</div>
+<section class="variant v2">
+  <div class="nav">
+    <span class="mono">C<span>&amp;</span>L</span>
+    <div class="links"><span>Notre histoire</span><span>Le jour J</span><span>Lieu et accès</span><span>Infos pratiques</span><span>FAQ</span><span>RSVP</span></div>
+  </div>
+  <div class="grid">
+    <div>
+      <p class="kicker">Mariage · Talcy</p>
+      <div class="names">
+        <span class="name">Clémentine</span>
+        <span class="name"><span class="amp">&amp;</span>&nbsp;Louis</span>
+      </div>
+      <div class="metas meta">
+        <span>Samedi 17 juillet 2027</span>
+        <span>Mairie de Talcy · 41370</span>
+      </div>
+      <p class="sentence">Nous nous marions, et nous serions très heureux de vous y voir, sous les arbres du village.</p>
+      <div class="actions">
+        <a class="pill" href="#">Répondre →</a>
+        <a class="pill ghost" href="#">Découvrir la suite ↓</a>
+      </div>
+    </div>
+    <div class="arch-wrap">
+      <div class="arch-back"></div>
+      <div class="arch-photo"><img src="../../assets/img/talcy-chateau-1280.webp" alt="Château de Talcy"></div>
+      <div class="sun-dot" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Variante 3 -->
+<div class="label-bar"><b>Variante 3</b> Carte-lettre posée — demi-soleil orange, script centré sur crème</div>
+<section class="variant v3">
+  <div class="nav" style="align-self:stretch">
+    <span class="mono">C<span>&amp;</span>L</span>
+    <div class="links"><span>Notre histoire</span><span>Le jour J</span><span>Lieu et accès</span><span>Infos pratiques</span><span>FAQ</span><span>RSVP</span></div>
+  </div>
+  <div class="card">
+    <div class="half-sun" aria-hidden="true"></div>
+    <p class="kicker">Mariage · Talcy</p>
+    <div class="names" style="margin-top:18px">
+      <span class="name">Clémentine</span>
+      <span class="name"><span class="amp">&amp;</span>&nbsp;Louis</span>
+    </div>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="meta">Samedi 17 juillet 2027 · Mairie de Talcy</p>
+    <p class="date-line">17 · 07 · 2027</p>
+  </div>
+  <div class="under-card">
+    <p class="sentence">Nous nous marions, et nous serions très heureux de vous y voir.</p>
+    <p class="hint">Découvrir la suite ↓</p>
+  </div>
+</section>
+
+</body>
+</html>

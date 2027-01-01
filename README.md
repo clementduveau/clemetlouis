@@ -20,7 +20,7 @@ Do not open `index.html` as a `file://` URL: Chrome blocks the self-hosted fonts
 | `index.html` | The page |
 | `css/styles.css` | All styles, design tokens at the top |
 | `js/main.js` | Menu, sticky RSVP bar, reveal animation, map consent |
-| `assets/fonts/woff2/` | French-subset WOFF2 fonts (EB Garamond, Work Sans, Bodoni ampersand) |
+| `assets/fonts/woff2/` | French-subset WOFF2 fonts (Fraunces, Great Vibes, Archivo) |
 | `assets/img/` | Photos: Talcy castle (Angelo Brathot, CC BY-NC-SA 2.0), couple (Unsplash), Loire valley (Angelo Brathot, public domain) |
 | `assets/clementine-louis-2027.ics` | Calendar file for the wedding day |
 | `assets/fonts/ttf/` | Font masters (not served) |
@@ -69,4 +69,4 @@ Do not add Event structured data and keep the `noindex` meta tag: the page must 
 
 ## Licences
 
-The three fonts are under the SIL Open Font License 1.1 (see `assets/fonts/licenses/`). Keep those files with the fonts when deploying. The page itself is private to the couple.
+The fonts are under the SIL Open Font License 1.1 (see `assets/fonts/licenses/`). Keep those files with the fonts when deploying. The page itself is private to the couple.
